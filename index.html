@@ -1,0 +1,2410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Amigo Secreto • Natal & Ano Novo</title>
+
+  <!-- Meta Tags PWA / Instalação na Tela Inicial (Android & iOS) -->
+  <meta name="theme-color" content="#062c22" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Amigo Secreto" />
+  <meta name="application-name" content="Amigo Secreto" />
+  <meta name="description" content="Aplicativo de Amigo Secreto de Natal e Ano Novo com lista de desejos, links opcionais, vínculos familiares e notificações via WhatsApp." />
+
+  <!-- Ícone SVG Inline Festivo (Data URI) para Favicon e Atalho Mobile -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23062c22'/%3E%3Crect x='6' y='6' width='88' height='88' rx='18' fill='none' stroke='%23d4af37' stroke-width='3'/%3E%3Crect x='25' y='44' width='50' height='36' rx='6' fill='%23991b1b'/%3E%3Crect x='21' y='35' width='58' height='12' rx='4' fill='%23b91c1c'/%3E%3Crect x='46' y='35' width='8' height='45' fill='%23d4af37'/%3E%3Cpath d='M50 35 C38 22, 26 28, 38 35 Z' fill='%23d4af37'/%3E%3Cpath d='M50 35 C62 22, 74 28, 62 35 Z' fill='%23d4af37'/%3E%3Ctext x='76' y='26' font-size='14' fill='%23d4af37'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23062c22'/%3E%3Crect x='6' y='6' width='88' height='88' rx='18' fill='none' stroke='%23d4af37' stroke-width='3'/%3E%3Crect x='25' y='44' width='50' height='36' rx='6' fill='%23991b1b'/%3E%3Crect x='21' y='35' width='58' height='12' rx='4' fill='%23b91c1c'/%3E%3Crect x='46' y='35' width='8' height='45' fill='%23d4af37'/%3E%3Cpath d='M50 35 C38 22, 26 28, 38 35 Z' fill='%23d4af37'/%3E%3Cpath d='M50 35 C62 22, 74 28, 62 35 Z' fill='%23d4af37'/%3E%3Ctext x='76' y='26' font-size='14' fill='%23d4af37'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            emeraldDeep: '#062c22',
+            emeraldRich: '#0f4c3a',
+            crimsonFestive: '#991b1b',
+            crimsonBright: '#b91c1c',
+            champagne: '#d4af37',
+            champagneLight: '#f4e8c1',
+            creamBg: '#faf7f2',
+            creamCard: '#fffdf9',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #faf7f2;
+      color: #1f2937;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.09) 0%, transparent 38%),
+        radial-gradient(circle at 88% 92%, rgba(6, 44, 34, 0.08) 0%, transparent 42%);
+    }
+
+    .gold-border {
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 12px 32px -12px rgba(6, 44, 34, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+    }
+
+    .festive-header-bg {
+      background: linear-gradient(135deg, #041f18 0%, #062c22 52%, #5c1115 100%);
+    }
+
+    .gold-gradient-btn {
+      background: linear-gradient(135deg, #d4af37 0%, #b89024 100%);
+      color: #062c22;
+      transition: all 0.22s ease;
+    }
+    .gold-gradient-btn:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -4px rgba(212, 175, 55, 0.48);
+    }
+
+    .crimson-gradient-btn {
+      background: linear-gradient(135deg, #991b1b 0%, #741212 100%);
+      transition: all 0.22s ease;
+    }
+    .crimson-gradient-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -4px rgba(153, 27, 27, 0.42);
+    }
+
+    @keyframes floatSparkle {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.35; }
+      50% { transform: translateY(-10px) scale(1.15); opacity: 0.85; }
+    }
+    .sparkle {
+      animation: floatSparkle 4s ease-in-out infinite;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #faf7f2; }
+    ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-champagne/30 selection:text-emeraldDeep">
+
+  <!-- Cabeçalho Festivo -->
+  <header class="festive-header-bg text-white relative overflow-hidden border-b-2 border-champagne/60">
+    <!-- Brilhos decorativos sutis -->
+    <div class="absolute inset-0 pointer-events-none opacity-25">
+      <div class="sparkle absolute top-4 left-[10%] text-champagne text-xl">✦</div>
+      <div class="sparkle absolute top-11 left-[36%] text-champagneLight text-sm" style="animation-delay: 1.1s;">❄</div>
+      <div class="sparkle absolute top-5 right-[24%] text-champagne text-lg" style="animation-delay: 2.0s;">✦</div>
+      <div class="sparkle absolute bottom-4 right-[9%] text-champagneLight text-base" style="animation-delay: 0.6s;">✧</div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7 relative z-10">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-champagne/40 text-champagneLight text-xs font-semibold tracking-wider uppercase mb-2">
+            <span>🎄 Natal & Ano Novo</span>
+            <span>•</span>
+            <span>Troca de Presentes</span>
+            <span>•</span>
+            <span id="cloudStatusIndicator" class="inline-flex items-center gap-1 text-amber-200">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span>Modo Link/Local</span>
+            </span>
+          </div>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            Amigo <span class="text-champagne italic">Secreto</span>
+          </h1>
+          <p class="text-emerald-100/85 text-sm sm:text-base mt-1 max-w-xl">
+            Cadastre seus presentes desejados de forma simples e descubra seu amigo secreto com total privacidade.
+          </p>
+        </div>
+
+        <!-- Barra de Grupo Conectado -->
+        <div id="activeGroupBanner" class="hidden bg-black/30 backdrop-blur-md border border-champagne/40 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center gap-3">
+          <div>
+            <div class="text-[11px] text-champagneLight uppercase tracking-wider font-semibold">Grupo Conectado</div>
+            <div id="bannerGroupName" class="font-serif text-lg font-bold text-white leading-tight">—</div>
+            <div class="flex flex-wrap items-center gap-2 mt-1.5 text-xs text-emerald-100">
+              <span>Código: <strong id="bannerGroupCode" class="text-champagne font-mono text-sm"></strong></span>
+              <button onclick="copyGroupCode()" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-white transition" title="Copiar código">
+                <i data-lucide="copy" class="w-3 h-3"></i> Copiar
+              </button>
+              <button id="bannerInviteBtn" onclick="openWhatsAppInviteModal()" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-[#25D366] hover:bg-[#20bd5a] text-emeraldDeep font-bold transition shadow-sm" title="Convidar no WhatsApp">
+                <i data-lucide="message-circle" class="w-3 h-3"></i> Convidar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- TELA 1: LOBBY (Acesso Direto + Criação Discreta) -->
+    <section id="groupLobbySection" class="max-w-xl mx-auto space-y-6">
+      <div class="text-center">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep">Entrar no Amigo Secreto</h2>
+        <p class="text-gray-600 mt-1 text-sm">Digite o código compartilhado pelo organizador para fazer seu cadastro ou ver seu resultado.</p>
+      </div>
+
+      <!-- Card Principal: Entrar em Evento Existente -->
+      <div class="bg-creamCard rounded-3xl p-6 sm:p-8 gold-border">
+        <div class="w-12 h-12 rounded-2xl bg-crimsonFestive text-champagneLight flex items-center justify-center mb-4 shadow-md mx-auto">
+          <i data-lucide="key-round" class="w-6 h-6"></i>
+        </div>
+        <form id="joinGroupForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5 text-center">Código do Grupo *</label>
+            <input type="text" id="joinGroupCode" required maxlength="10" placeholder="Ex: NATAL26"
+              class="w-full px-4 py-3.5 rounded-xl border border-gray-300 focus:border-crimsonFestive focus:ring-2 focus:ring-crimsonFestive/20 outline-none bg-white font-mono text-xl uppercase tracking-widest text-center" />
+          </div>
+
+          <button type="submit" class="w-full py-3.5 px-5 rounded-xl font-bold text-white crimson-gradient-btn flex items-center justify-center gap-2 shadow-lg text-base">
+            <i data-lucide="log-in" class="w-5 h-5"></i>
+            Entrar no Grupo
+          </button>
+        </form>
+
+        <!-- Grupos Salvos Neste Aparelho -->
+        <div id="savedGroupsBox" class="hidden mt-6 pt-5 border-t border-amber-200/60">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-emeraldDeep mb-2.5 flex items-center gap-1.5">
+            <i data-lucide="history" class="w-4 h-4 text-champagne"></i>
+            Grupos Recentes Neste Celular
+          </h3>
+          <div id="savedGroupsList" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Opção Discreta para Organizadores Criarem Novo Grupo -->
+      <div class="text-center pt-2">
+        <button type="button" onclick="toggleCreateGroupDrawer()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-emeraldDeep underline underline-offset-4 transition">
+          <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+          <span>É organizador? Criar um novo grupo de Amigo Secreto</span>
+        </button>
+      </div>
+
+      <!-- Gaveta Discreta de Criação de Novo Grupo -->
+      <div id="createGroupDrawer" class="hidden bg-creamCard rounded-3xl p-6 sm:p-8 gold-border border-emeraldDeep/20">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-serif text-xl font-bold text-emeraldDeep flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-5 h-5 text-champagne"></i>
+            Criar Novo Grupo
+          </h3>
+          <button type="button" onclick="toggleCreateGroupDrawer()" class="text-xs text-gray-400 hover:text-gray-700">Fechar</button>
+        </div>
+        <p class="text-xs text-gray-500 mb-5">Como dono do grupo, você definirá uma <strong>Senha de Administrador</strong> para realizar o sorteio ou excluir o grupo com segurança.</p>
+
+        <form id="createGroupForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Nome do Evento *</label>
+            <input type="text" id="newGroupName" required placeholder="Ex: Natal da Família Silva 2026"
+              class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-champagne focus:ring-2 focus:ring-champagne/30 outline-none bg-white" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Data da Revelação</label>
+              <input type="date" id="newGroupDate"
+                class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-champagne focus:ring-2 focus:ring-champagne/30 outline-none bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Valor Sugerido</label>
+              <input type="text" id="newGroupBudget" placeholder="Ex: R$ 80 a R$ 150"
+                class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-champagne focus:ring-2 focus:ring-champagne/30 outline-none bg-white" />
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200">
+            <label class="block text-xs font-bold uppercase tracking-wider text-crimsonFestive mb-1">🔐 Senha do Dono do Grupo (Administrador) *</label>
+            <input type="password" id="newGroupAdminPass" required minlength="4" maxlength="25" placeholder="Crie uma senha (mín. 4 dígitos)"
+              class="w-full px-3.5 py-2 rounded-xl border border-amber-300 focus:border-crimsonFestive outline-none bg-white text-sm" />
+            <p class="text-[11px] text-amber-900 mt-1">Apenas quem tiver esta senha poderá sortear ou excluir este grupo.</p>
+          </div>
+
+          <button type="submit" class="w-full py-3 px-5 rounded-xl font-bold gold-gradient-btn flex items-center justify-center gap-2 shadow">
+            <i data-lucide="gift" class="w-5 h-5"></i>
+            Criar Grupo Festivo
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TELA 2: PAINEL PRINCIPAL DO GRUPO ATIVO -->
+    <section id="groupDashboardSection" class="hidden space-y-6">
+
+      <div class="bg-creamCard rounded-3xl p-4 sm:p-6 gold-border">
+        <!-- Info do Evento + Navegação por Abas -->
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-amber-200/60">
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-gray-600">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emeraldDeep/10 text-emeraldDeep font-semibold">
+              <i data-lucide="calendar" class="w-4 h-4"></i>
+              <span id="infoGroupDate">Data a definir</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-champagne/20 text-amber-900 font-semibold">
+              <i data-lucide="tag" class="w-4 h-4"></i>
+              <span id="infoGroupBudget">Valor livre</span>
+            </span>
+            <span id="statusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-semibold">
+              <i data-lucide="clock" class="w-4 h-4"></i>
+              <span>Aguardando Sorteio</span>
+            </span>
+          </div>
+
+          <!-- Navegação por Abas (Oculta em modo "Somente Cadastro" para novos visitantes) -->
+          <div id="mainTabsBar" class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+            <button onclick="switchTab('register')" id="tabBtn-register" class="tab-btn px-3.5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition bg-emeraldDeep text-white shadow">
+              <i data-lucide="user-plus" class="w-4 h-4 shrink-0"></i>
+              <span>1. Cadastrar</span>
+            </button>
+            <button onclick="switchTab('participants')" id="tabBtn-participants" class="tab-btn px-3.5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition bg-white text-gray-700 border border-gray-200 hover:bg-amber-50">
+              <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+              <span>2. Participantes (<span id="participantCountBadge">0</span>)</span>
+            </button>
+            <button onclick="switchTab('reveal')" id="tabBtn-reveal" class="tab-btn px-3.5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition bg-white text-gray-700 border border-gray-200 hover:bg-amber-50">
+              <i data-lucide="gift" class="w-4 h-4 text-crimsonFestive shrink-0"></i>
+              <span>3. Meu Resultado</span>
+            </button>
+            <button onclick="switchTab('whatsapp')" id="tabBtn-whatsapp" class="tab-btn px-3.5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition bg-white text-gray-700 border border-gray-200 hover:bg-amber-50">
+              <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+              <span>4. WhatsApp</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Banner de Boas-Vindas Direto ao Cadastro (Para quem entrou pelo link do grupo e ainda não possui cadastro) -->
+        <div id="guestRegisterOnlyBanner" class="hidden mt-5 p-4 rounded-2xl bg-emeraldDeep/5 border border-emeraldDeep/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-sm text-emeraldDeep">
+            <strong>👋 Bem-vindo(a)!</strong> Preencha seus dados abaixo para entrar na brincadeira e escolher seus presentes.
+          </div>
+          <button type="button" onclick="exitGuestRegistrationOnlyMode('reveal')" class="text-xs font-bold text-crimsonFestive hover:underline shrink-0 text-left sm:text-right">
+            Já fiz meu cadastro — Quero ver meu resultado →
+          </button>
+        </div>
+
+        <!-- ABA 1: FORMULÁRIO DE CADASTRO SIMPLIFICADO -->
+        <div id="tabContent-register" class="pt-6">
+          <form id="participantForm" class="space-y-6" autocomplete="off">
+            <!-- Bloco 1: Identificação Básica, Celular Opcional, ID Único e Senha -->
+            <div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <h3 class="font-serif text-xl font-bold text-emeraldDeep flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-full bg-emeraldDeep text-champagne text-sm flex items-center justify-center font-sans">1</span>
+                  Seus Dados & Senha Pessoal
+                </h3>
+
+                <!-- Badge do ID Único Gerado Automaticamente -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-champagneLight/60 border border-champagne text-emeraldDeep text-xs font-semibold self-start">
+                  <i data-lucide="fingerprint" class="w-4 h-4 text-crimsonFestive"></i>
+                  <span>Seu ID Único:</span>
+                  <strong id="previewAutoUniqueId" class="font-mono text-sm text-crimsonFestive tracking-wider">#AS-0000</strong>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Seu Nome *</label>
+                  <input type="text" id="pName" required placeholder="Ex: Mariana Costa"
+                    class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-emeraldDeep focus:ring-2 focus:ring-emeraldDeep/20 outline-none bg-white" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Sua Idade *</label>
+                  <input type="number" id="pAge" required min="1" max="120" placeholder="Ex: 34 ou 7"
+                    class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-emeraldDeep focus:ring-2 focus:ring-emeraldDeep/20 outline-none bg-white" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Crie sua Senha *</label>
+                  <div class="relative">
+                    <input type="password" id="pPassword" required minlength="4" maxlength="20" placeholder="Mín. 4 dígitos"
+                      class="w-full px-4 py-2.5 pr-10 rounded-xl border border-gray-300 focus:border-crimsonFestive focus:ring-2 focus:ring-crimsonFestive/20 outline-none bg-white" />
+                    <button type="button" onclick="toggleInputVisibility('pPassword', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700" title="Mostrar/ocultar senha">
+                      <i data-lucide="eye" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Campo Opcional de Celular / WhatsApp -->
+                <div class="sm:col-span-2 lg:col-span-4">
+                  <div class="p-3.5 rounded-2xl bg-emeraldDeep/[0.03] border border-emeraldDeep/15 flex flex-col sm:flex-row sm:items-center gap-3">
+                    <div class="sm:w-72 shrink-0">
+                      <label class="block text-xs font-bold uppercase tracking-wider text-emeraldDeep mb-1 flex items-center gap-1.5">
+                        <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-700"></i>
+                        <span>Celular / WhatsApp <span class="text-gray-500 font-normal lowercase">(opcional)</span></span>
+                      </label>
+                      <input type="tel" id="pPhone" maxlength="15" oninput="applyBrazilianPhoneMask(this)" placeholder="(11) 99999-9999"
+                        class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-emeraldDeep focus:ring-2 focus:ring-emeraldDeep/20 outline-none bg-white text-sm font-medium" />
+                    </div>
+                    <p class="text-xs text-gray-600 leading-relaxed">
+                      <strong>Opcional:</strong> Informe seu número com DDD se quiser receber rapidamente pelo WhatsApp seu <strong>ID Único</strong>, sua <strong>senha cadastrada</strong> e o <strong>aviso/resultado do sorteio</strong>.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bloco 2: Vínculos Familiares (Simples e Opcional) -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-crimsonFestive/[0.03] border border-crimsonFestive/15">
+              <h3 class="font-serif text-lg font-bold text-crimsonFestive flex items-center gap-2 mb-1">
+                <span class="w-7 h-7 rounded-full bg-crimsonFestive text-champagneLight text-sm flex items-center justify-center font-sans">2</span>
+                Vínculos Familiares <span class="text-xs font-sans font-normal text-gray-500">(Opcional)</span>
+              </h3>
+              <p class="text-xs text-gray-600 mb-3">
+                Marque apenas se for casado(a) ou mãe/pai de algum outro participante já cadastrado (mães/pais têm acesso ao amigo secreto de filhos menores de 10 anos).
+              </p>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white p-3.5 rounded-xl border border-gray-200">
+                  <label class="block text-xs font-bold text-gray-700 mb-1">
+                    💍 Sou Casado(a) com:
+                  </label>
+                  <select id="pSpouseId" class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:border-crimsonFestive outline-none bg-white text-sm">
+                    <option value="">Nenhum / Não se aplica</option>
+                  </select>
+                </div>
+
+                <div class="bg-white p-3.5 rounded-xl border border-gray-200">
+                  <label class="block text-xs font-bold text-gray-700 mb-1">
+                    👩‍👧 Sou Mãe / Pai de (ou Filho de):
+                  </label>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <select id="pParentId" class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:border-crimsonFestive outline-none bg-white text-xs">
+                      <option value="">Sou filho(a) de...</option>
+                    </select>
+                    <select id="pChildSingleId" class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:border-crimsonFestive outline-none bg-white text-xs">
+                      <option value="">Sou mãe/pai de...</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bloco 3: Lista de Desejos (2 obrigatórias, até no máximo 3, com Link OPCIONAL) -->
+            <div>
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="font-serif text-lg font-bold text-emeraldDeep flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-full bg-champagne text-emeraldDeep text-sm flex items-center justify-center font-sans font-bold">3</span>
+                    Opções de Presentes (2 a 3 sugestões)
+                  </h3>
+                  <p class="text-xs text-gray-600 mt-0.5">
+                    Coloque pelo menos <strong>2 sugestões</strong>. O <strong>link é opcional</strong> (pode deixar em branco se for Pix, dinheiro ou loja física).
+                  </p>
+                </div>
+                <button type="button" id="btnAddThirdGift" onclick="addThirdGiftField()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emeraldDeep text-white hover:bg-emeraldRich text-xs font-bold transition self-start shadow-sm">
+                  <i data-lucide="plus-circle" class="w-4 h-4 text-champagne"></i>
+                  <span>+ Adicionar 3ª Opção</span>
+                </button>
+              </div>
+
+              <div id="giftsContainer" class="space-y-3">
+                <!-- 2 itens obrigatórios + 3º opcional sob demanda -->
+              </div>
+            </div>
+
+            <div class="pt-3 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-amber-200/60">
+              <button type="button" onclick="resetParticipantFormClean()" class="w-full sm:w-auto px-5 py-3 rounded-2xl border border-gray-300 text-gray-600 hover:bg-gray-100 text-sm font-semibold transition">
+                Limpar Campos
+              </button>
+              <button type="submit" id="btnSubmitParticipant" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl font-bold gold-gradient-btn flex items-center justify-center gap-2 text-base shadow-lg">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                Concluir Meu Cadastro
+              </button>
+            </div>
+          </form>
+
+          <!-- Rodapé de apoio na tela de cadastro exclusivo -->
+          <div id="guestRegisterFooterLinks" class="hidden mt-6 pt-4 border-t border-amber-200/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+            <button type="button" onclick="exitGuestRegistrationOnlyMode('participants')" class="hover:text-emeraldDeep underline">
+              Ver lista de participantes e painel do sorteio
+            </button>
+            <button type="button" onclick="leaveGroup()" class="hover:text-emeraldDeep underline">
+              Trocar de grupo / Criar novo grupo
+            </button>
+          </div>
+        </div>
+
+        <!-- ABA 2: LISTA DE PARTICIPANTES & CONTROLE DO SORTEIO (A QUALQUER MOMENTO) -->
+        <div id="tabContent-participants" class="hidden pt-6 space-y-6">
+          <!-- Painel de Ação do Sorteio (Disponível a qualquer momento) -->
+          <div class="rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-emeraldDeep to-emeraldRich text-white flex flex-col md:flex-row md:items-center md:justify-between gap-4 shadow-md">
+            <div>
+              <h3 class="font-serif text-xl font-bold text-champagne">Sorteio do Amigo Secreto</h3>
+              <p id="drawHelperText" class="text-sm text-emerald-100 mt-1">
+                O sorteio pode ser realizado ou refeito a qualquer momento (com mínimo de 3 participantes) pelo dono do grupo.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2.5 shrink-0">
+              <button onclick="openWhatsAppInviteModal()" class="px-4 py-3 rounded-xl font-bold bg-[#25D366] hover:bg-[#20bd5a] text-emeraldDeep text-sm flex items-center gap-2 shadow-lg transition">
+                <i data-lucide="share-2" class="w-4 h-4"></i>
+                Convidar no WhatsApp
+              </button>
+              <button id="btnRunDraw" onclick="promptAdminAction('draw')" class="px-5 py-3 rounded-xl font-bold gold-gradient-btn flex items-center gap-2 shadow-lg text-sm">
+                <i data-lucide="shuffle" class="w-5 h-5"></i>
+                <span id="btnRunDrawLabel">Realizar Sorteio Agora</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Lista de Participantes Cadastrados -->
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <h4 class="font-serif text-lg font-bold text-emeraldDeep">Participantes Cadastrados</h4>
+              <span id="postDrawNotifyHint" class="hidden text-xs text-emeraldDeep bg-emeraldDeep/10 px-3 py-1 rounded-full font-medium">
+                💡 Clique em <strong>Notificar WhatsApp</strong> no card para enviar ID, senha ou resultado direto!
+              </span>
+            </div>
+            <div id="participantsListGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Cards gerados dinamicamente -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ABA 3: CONSULTA INDIVIDUAL DO RESULTADO -->
+        <div id="tabContent-reveal" class="hidden pt-6">
+          <div id="revealNotDrawnYet" class="text-center py-12 px-4 max-w-md mx-auto">
+            <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-4">
+              <i data-lucide="hourglass" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-emeraldDeep">O sorteio ainda não foi realizado</h3>
+            <p class="text-sm text-gray-600 mt-2">Aguarde o organizador realizar o sorteio para consultar quem você tirou.</p>
+          </div>
+
+          <div id="revealAuthBox" class="hidden max-w-lg mx-auto bg-white rounded-3xl p-6 sm:p-8 gold-border">
+            <div class="text-center mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-crimsonFestive text-champagneLight flex items-center justify-center mx-auto mb-3 shadow">
+                <i data-lucide="shield-check" class="w-7 h-7"></i>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-emeraldDeep">Ver Meu Amigo Secreto</h3>
+              <p class="text-sm text-gray-600 mt-1">Selecione seu nome (ou ID Único) e digite a senha que você criou no cadastro.</p>
+            </div>
+
+            <form id="revealLoginForm" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Seu Nome ou ID Único</label>
+                <select id="revealSelectUser" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-emeraldDeep outline-none bg-creamBg font-medium">
+                  <option value="">Selecione seu nome / ID...</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Sua Senha Pessoal</label>
+                <div class="relative">
+                  <input type="password" id="revealPasswordInput" required placeholder="Digite sua senha"
+                    class="w-full px-4 py-3 pr-10 rounded-xl border border-gray-300 focus:border-crimsonFestive outline-none bg-creamBg text-center text-base tracking-wider" />
+                  <button type="button" onclick="toggleInputVisibility('revealPasswordInput', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700">
+                    <i data-lucide="eye" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 px-6 rounded-xl font-bold text-white crimson-gradient-btn flex items-center justify-center gap-2 shadow-lg">
+                <i data-lucide="sparkles" class="w-5 h-5 text-champagne"></i>
+                Revelar Meu Amigo Secreto
+              </button>
+            </form>
+          </div>
+
+          <!-- Resultado Revelado (Privado + Acesso Especial Mãe/Pai de < 10 anos) -->
+          <div id="revealResultContainer" class="hidden max-w-3xl mx-auto space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-emeraldDeep/10 px-4 py-3 rounded-2xl">
+              <div class="text-sm text-emeraldDeep font-semibold flex items-center gap-2">
+                <span>Logado como: <strong id="loggedParticipantName" class="underline"></strong></span>
+                <span id="loggedParticipantIdBadge" class="font-mono text-xs px-2 py-0.5 rounded bg-emeraldDeep text-champagne"></span>
+              </div>
+              <button onclick="logoutReveal()" class="text-xs font-bold text-crimsonFestive hover:underline flex items-center gap-1">
+                <i data-lucide="lock" class="w-3.5 h-3.5"></i> Fechar e Ocultar Tela
+              </button>
+            </div>
+
+            <!-- Card Principal: O Amigo Secreto do Participante -->
+            <div id="myMatchCard"></div>
+
+            <!-- Botão para o Próprio Participante Gerir / Editar Seu Cadastro -->
+            <div class="bg-white rounded-2xl p-4 border border-amber-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="text-xs text-gray-600">
+                Quer atualizar suas sugestões de presentes, links ou número de celular?
+              </div>
+              <button type="button" onclick="openSelfEditProfileModal()" class="px-4 py-2.5 rounded-xl bg-emeraldDeep/10 hover:bg-emeraldDeep/20 text-emeraldDeep font-bold text-xs flex items-center justify-center gap-1.5 transition shrink-0">
+                <i data-lucide="edit-3" class="w-4 h-4"></i>
+                Editar Meu Cadastro / Presentes
+              </button>
+            </div>
+
+            <!-- Seção Especial: Filhos Menores de 10 Anos -->
+            <div id="under10ChildrenSection" class="hidden space-y-4 pt-4 border-t-2 border-dashed border-champagne">
+              <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 flex items-start gap-3">
+                <span class="text-2xl">👩‍👧‍👦</span>
+                <div>
+                  <h4 class="font-serif text-lg font-bold text-crimsonFestive">Acesso Especial da Mãe / Pai (Filho menor de 10 anos)</h4>
+                  <p class="text-xs text-gray-700 mt-0.5">
+                    Como você é responsável por participante(s) com menos de 10 anos, o resultado abaixo foi liberado exclusivamente para você ajudar na compra do presente!
+                  </p>
+                </div>
+              </div>
+              <div id="under10CardsList" class="space-y-4"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ABA 4: CENTRAL DE CONVITES & NOTIFICAÇÕES WHATSAPP -->
+        <div id="tabContent-whatsapp" class="hidden pt-6 space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Convite Pré-Sorteio -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-amber-200/80 shadow-sm flex flex-col justify-between gap-4">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#25D366]/15 text-emeraldDeep text-xs font-bold mb-2">
+                  <i data-lucide="send" class="w-3.5 h-3.5 text-emerald-700"></i> Convite para Participar
+                </div>
+                <h3 class="font-serif text-xl font-bold text-emeraldDeep">Convite do Grupo (Link Direto)</h3>
+                <p class="text-xs text-gray-600 mt-1">Quem clicar neste link entrará direto no grupo e verá apenas a tela de cadastro.</p>
+                <textarea id="tabWaInvitePreview" rows="8" readonly class="mt-3 w-full p-3.5 rounded-xl bg-creamBg border border-amber-200 text-xs text-gray-800 leading-relaxed resize-none outline-none"></textarea>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="copyTextToClipboard(document.getElementById('tabWaInvitePreview').value, 'Convite copiado!')" class="flex-1 py-2.5 px-4 rounded-xl border border-emeraldDeep text-emeraldDeep hover:bg-emeraldDeep/5 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                  <i data-lucide="copy" class="w-4 h-4"></i> Copiar Texto
+                </button>
+                <button onclick="openWhatsAppDirect(document.getElementById('tabWaInvitePreview').value)" class="flex-1 py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-emeraldDeep font-bold text-xs flex items-center justify-center gap-1.5 shadow transition">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i> Enviar no WhatsApp
+                </button>
+              </div>
+            </div>
+
+            <!-- Aviso Pós-Sorteio -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-amber-200/80 shadow-sm flex flex-col justify-between gap-4">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-crimsonFestive/10 text-crimsonFestive text-xs font-bold mb-2">
+                  <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i> Aviso Pós-Sorteio
+                </div>
+                <h3 class="font-serif text-xl font-bold text-crimsonFestive">Aviso Geral de Sorteio Realizado</h3>
+                <p class="text-xs text-gray-600 mt-1">Avise a todos no WhatsApp que o sorteio foi feito e envie o link para consulta.</p>
+                <textarea id="tabWaPostDrawPreview" rows="8" readonly class="mt-3 w-full p-3.5 rounded-xl bg-creamBg border border-amber-200 text-xs text-gray-800 leading-relaxed resize-none outline-none"></textarea>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="copyTextToClipboard(document.getElementById('tabWaPostDrawPreview').value, 'Aviso copiado!')" class="flex-1 py-2.5 px-4 rounded-xl border border-crimsonFestive text-crimsonFestive hover:bg-crimsonFestive/5 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                  <i data-lucide="copy" class="w-4 h-4"></i> Copiar Aviso
+                </button>
+                <button onclick="openWhatsAppDirect(document.getElementById('tabWaPostDrawPreview').value)" class="flex-1 py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-emeraldDeep font-bold text-xs flex items-center justify-center gap-1.5 shadow transition">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i> Enviar no WhatsApp
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lista de Envio Individual por Participante -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-amber-200/80 shadow-sm">
+            <h4 class="font-serif text-lg font-bold text-emeraldDeep mb-1">Notificação Individual por Participante</h4>
+            <p class="text-xs text-gray-600 mb-4">Para quem cadastrou celular, o envio abre direto no WhatsApp da pessoa com opção de mandar <strong>ID + Senha + Link</strong> ou o <strong>Resultado Completo</strong>.</p>
+            <div id="waIndividualList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Barra Discreta de Administração do Grupo (Apenas Dono do Grupo) -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-2 text-xs text-gray-500">
+        <button type="button" onclick="leaveGroup()" class="hover:text-emeraldDeep underline underline-offset-4 transition">
+          ← Voltar / Criar outro grupo
+        </button>
+
+        <button type="button" onclick="promptAdminAction('deleteGroup')" class="inline-flex items-center gap-1 text-rose-700/80 hover:text-crimsonFestive font-semibold transition">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          <span>Excluir este grupo (Apenas Dono)</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="text-center py-5 px-4 text-xs text-gray-500 border-t border-amber-200/50 mt-8">
+    Amigo Secreto • Natal & Ano Novo ✨
+  </footer>
+
+  <!-- Modal Customizado -->
+  <div id="appModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-creamCard rounded-3xl max-w-md w-full p-6 gold-border shadow-2xl transform transition-all max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="modalTitle" class="font-serif text-xl font-bold text-emeraldDeep">Aviso</h3>
+        <button onclick="closeModal()" class="text-gray-400 hover:text-gray-700 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="text-sm text-gray-700 space-y-3"></div>
+      <div id="modalFooter" class="mt-6 flex flex-wrap justify-end gap-2">
+        <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-emeraldDeep text-white font-semibold text-sm">Entendi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Feedback -->
+  <div id="toast" class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 hidden bg-emeraldDeep text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-champagne/80 text-sm font-semibold flex items-center gap-2.5 transition-all">
+    <i data-lucide="sparkles" class="w-4 h-4 text-champagne shrink-0"></i>
+    <span id="toastText"></span>
+  </div>
+
+  <!-- Firebase SDK v11 (Módulo ES6 Oficial) + Lógica Completa Autocontida -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import {
+      getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc,
+      onSnapshot, collection, query, where, getDocs
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    // =========================================================================
+    // CONFIGURAÇÃO DO FIREBASE (COLE AQUI AS CHAVES DO CONSOLE DO FIREBASE)
+    // No console do Firebase -> Configurações do Projeto -> Seus aplicativos ->
+    // Selecione "Use uma tag <script>" e substitua os valores abaixo:
+    // =========================================================================
+    const firebaseConfig = {
+    apiKey: "AIzaSyAKp3H4DtPIQLvo4Zqh_FmpK0bM0znOR60",
+    authDomain: "amigo-secreto-cf2db.firebaseapp.com",
+    projectId: "amigo-secreto-cf2db",
+    storageBucket: "amigo-secreto-cf2db.firebasestorage.app",
+    messagingSenderId: "1041211096557",
+    appId: "1:1041211096557:web:1ca9f3556918c3bb6e3be4",
+    measurementId: "G-BEPTXZDQXE"
+  };
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'amigo-secreto-festivo';
+    const STORAGE_KEY_GROUPS = 'amigo_secreto_festivo_groups_v5';
+    const STORAGE_KEY_MY_REGISTRATIONS = 'amigo_secreto_my_registrations_v3';
+    const MAX_GIFTS = 3;
+    const MIN_GIFTS = 2;
+
+    let fbApp = null;
+    let fbAuth = null;
+    let fbDb = null;
+    let fbUser = null;
+    let isCloudReady = false;
+    let unsubscribeGroupListener = null;
+
+    let currentGroupId = null;
+    let currentGroupData = null;
+    let participantsList = [];
+    let currentDraftUniqueId = '';
+    let isGuestRegisterOnlyMode = false;
+    let currentLoggedParticipantId = null;
+    let toastTimeout = null;
+
+    // Inicializa Firebase caso as chaves tenham sido preenchidas (ou via ambiente)
+    async function initFirebaseCloud() {
+      const indicator = document.getElementById('cloudStatusIndicator');
+      let activeConfig = null;
+
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          activeConfig = JSON.parse(__firebase_config);
+        } catch (e) {}
+      } else if (firebaseConfig && firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('COLE_SUA')) {
+        activeConfig = firebaseConfig;
+      }
+
+      if (!activeConfig) {
+        if (indicator) {
+          indicator.className = 'inline-flex items-center gap-1 text-amber-200';
+          indicator.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Modo Link/Local</span>`;
+        }
+        return false;
+      }
+
+      try {
+        fbApp = initializeApp(activeConfig);
+        fbAuth = getAuth(fbApp);
+        fbDb = getFirestore(fbApp);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(fbAuth, __initial_auth_token);
+          fbUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(fbAuth);
+          fbUser = cred.user;
+        }
+
+        isCloudReady = true;
+        if (indicator) {
+          indicator.className = 'inline-flex items-center gap-1 text-emerald-300';
+          indicator.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>Nuvem Conectada</span>`;
+        }
+        return true;
+      } catch (err) {
+        console.warn('Fallback para modo local/URL ativado:', err);
+        if (indicator) {
+          indicator.className = 'inline-flex items-center gap-1 text-amber-200';
+          indicator.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Modo Link/Local</span>`;
+        }
+        return false;
+      }
+    }
+
+    function getGroupDocRef(groupCode) {
+      return doc(fbDb, 'artifacts', appId, 'public', 'data', 'groups', groupCode);
+    }
+
+    // Codificação/Decodificação segura de metadados do grupo na URL (evita erro "grupo não existe")
+    function encodeGroupMetadataForUrl(groupObj) {
+      try {
+        const minimal = {
+          c: groupObj.code,
+          n: groupObj.name,
+          d: groupObj.date || '',
+          b: groupObj.budget || '',
+          ap: groupObj.adminPassword || ''
+        };
+        const json = JSON.stringify(minimal);
+        return btoa(unescape(encodeURIComponent(json)));
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function decodeGroupMetadataFromUrl(encodedStr) {
+      try {
+        if (!encodedStr) return null;
+        const json = decodeURIComponent(escape(atob(encodedStr)));
+        const parsed = JSON.parse(json);
+        if (!parsed || !parsed.c || !parsed.n) return null;
+        return {
+          code: String(parsed.c).toUpperCase(),
+          name: String(parsed.n),
+          date: parsed.d || '',
+          budget: parsed.b || '',
+          adminPassword: parsed.ap || '',
+          isDrawn: false,
+          createdAt: Date.now(),
+          participants: []
+        };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Inicialização ao carregar a página
+    window.addEventListener('DOMContentLoaded', async () => {
+      lucide.createIcons();
+      await initFirebaseCloud();
+      renderSavedGroupsLobby();
+
+      const params = new URLSearchParams(window.location.search);
+      const urlGroup = params.get('grupo');
+      const urlEncodedMeta = params.get('g');
+
+      if (urlGroup) {
+        const cleanCode = urlGroup.trim().toUpperCase();
+        await resolveAndConnectGroupFromLink(cleanCode, urlEncodedMeta);
+      }
+    });
+
+    async function resolveAndConnectGroupFromLink(cleanCode, encodedMeta) {
+      const localGroups = getAllGroupsFromStorage();
+      let groupObj = localGroups[cleanCode] || null;
+
+      // 1. Tenta buscar versão mais atualizada da nuvem (Firestore)
+      if (isCloudReady && fbUser) {
+        try {
+          const snap = await getDoc(getGroupDocRef(cleanCode));
+          if (snap.exists()) {
+            groupObj = snap.data();
+            localGroups[cleanCode] = groupObj;
+            saveAllGroupsToStorage(localGroups);
+          }
+        } catch (e) {
+          console.warn('Falha ao ler grupo no Firestore:', e);
+        }
+      }
+
+      // 2. Se ainda não existe localmente nem na nuvem, reconstrói pelos metadados do link (?g=...)
+      if (!groupObj && encodedMeta) {
+        const decoded = decodeGroupMetadataFromUrl(encodedMeta);
+        if (decoded && decoded.code === cleanCode) {
+          groupObj = decoded;
+          localGroups[cleanCode] = groupObj;
+          saveAllGroupsToStorage(localGroups);
+          if (isCloudReady && fbUser) {
+            try {
+              await setDoc(getGroupDocRef(cleanCode), groupObj);
+            } catch (e) {}
+          }
+        }
+      }
+
+      if (groupObj) {
+        connectToGroup(cleanCode, true);
+      } else {
+        document.getElementById('joinGroupCode').value = cleanCode;
+        showModal('Grupo não localizado', `O código <strong>${escapeHtml(cleanCode)}</strong> não foi encontrado. Peça ao organizador para reenviar o link completo pelo botão <strong>Convidar no WhatsApp</strong>.`);
+      }
+    }
+
+    // Máscara de Celular Brasileiro (XX) XXXXX-XXXX
+    function applyBrazilianPhoneMask(input) {
+      let digits = (input.value || '').replace(/\D/g, '').slice(0, 11);
+      if (digits.length === 0) {
+        input.value = '';
+        return;
+      }
+      if (digits.length <= 2) {
+        input.value = `(${digits}`;
+      } else if (digits.length <= 6) {
+        input.value = `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+      } else if (digits.length <= 10) {
+        input.value = `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+      } else {
+        input.value = `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7, 11)}`;
+      }
+    }
+
+    function sanitizeBrazilianPhoneForWhatsApp(rawPhone) {
+      let digits = (rawPhone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('55') && (digits.length === 12 || digits.length === 13)) {
+        return digits;
+      }
+      if (digits.length === 10 || digits.length === 11) {
+        return '55' + digits;
+      }
+      return digits;
+    }
+
+    // Persistência Local + Sincronização Nuvem (Firestore)
+    function getAllGroupsFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_GROUPS);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveAllGroupsToStorage(groupsObj) {
+      try {
+        localStorage.setItem(STORAGE_KEY_GROUPS, JSON.stringify(groupsObj));
+      } catch (e) {}
+    }
+
+    function getMyRegistrationsMap() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_MY_REGISTRATIONS);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function markGroupAsRegisteredOnDevice(groupCode, participantId) {
+      try {
+        const map = getMyRegistrationsMap();
+        map[groupCode] = participantId;
+        localStorage.setItem(STORAGE_KEY_MY_REGISTRATIONS, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function hasRegistrationOnDevice(groupCode) {
+      const map = getMyRegistrationsMap();
+      const savedPid = map[groupCode];
+      if (!savedPid) return false;
+      return participantsList.some(p => p.id === savedPid);
+    }
+
+    async function persistCurrentGroup() {
+      if (!currentGroupId || !currentGroupData) return;
+      const groups = getAllGroupsFromStorage();
+      currentGroupData.participants = participantsList;
+      groups[currentGroupId] = currentGroupData;
+      saveAllGroupsToStorage(groups);
+
+      if (isCloudReady && fbUser) {
+        try {
+          await setDoc(getGroupDocRef(currentGroupId), currentGroupData);
+        } catch (err) {
+          console.warn('Erro ao sincronizar grupo com Firestore:', err);
+        }
+      }
+    }
+
+    function subscribeToGroupRealtime(groupCode) {
+      if (unsubscribeGroupListener) {
+        unsubscribeGroupListener();
+        unsubscribeGroupListener = null;
+      }
+      if (!isCloudReady || !fbUser) return;
+
+      unsubscribeGroupListener = onSnapshot(
+        getGroupDocRef(groupCode),
+        (snapshot) => {
+          if (!snapshot.exists()) {
+            // Caso o dono tenha excluído o grupo remotamente
+            if (currentGroupId === groupCode) {
+              leaveGroup();
+              showToast('Este grupo foi encerrado pelo organizador.');
+            }
+            return;
+          }
+          const remoteData = snapshot.data();
+          currentGroupData = remoteData;
+          participantsList = remoteData.participants || [];
+
+          const groups = getAllGroupsFromStorage();
+          groups[groupCode] = remoteData;
+          saveAllGroupsToStorage(groups);
+
+          renderGroupHeader();
+          renderParticipantsUI();
+          updateWhatsAppTabPreviews();
+
+          // Atualiza revelação se o usuário já estiver logado na tela de resultado
+          if (currentLoggedParticipantId && !document.getElementById('revealResultContainer').classList.contains('hidden')) {
+            const me = participantsList.find(p => p.id === currentLoggedParticipantId);
+            if (me && currentGroupData.isDrawn) {
+              renderSecretReveal(me);
+            }
+          }
+        },
+        (error) => {
+          console.warn('Listener em tempo real pausado:', error);
+        }
+      );
+    }
+
+    // Geradores de Códigos e IDs Únicos
+    function generateGroupCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const groups = getAllGroupsFromStorage();
+      let code = '';
+      do {
+        code = '';
+        for (let i = 0; i < 6; i++) {
+          code += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+      } while (groups[code]);
+      return code;
+    }
+
+    function generateUniqueParticipantId() {
+      const existingIds = new Set(participantsList.map(p => p.uniqueCode));
+      let uniqueCode = '';
+      do {
+        const num = Math.floor(1000 + Math.random() * 9000);
+        uniqueCode = `#AS-${num}`;
+      } while (existingIds.has(uniqueCode));
+      return uniqueCode;
+    }
+
+    function refreshDraftUniqueId() {
+      currentDraftUniqueId = generateUniqueParticipantId();
+      const badge = document.getElementById('previewAutoUniqueId');
+      if (badge) badge.textContent = currentDraftUniqueId;
+    }
+
+    // Utilitários
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      lucide.createIcons();
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.add('hidden'), 3600);
+    }
+
+    function copyTextToClipboard(text, successMsg = 'Copiado!') {
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempArea);
+      showToast(successMsg);
+    }
+
+    function showModal(title, htmlContent, customFooterHtml = null) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = htmlContent;
+      const footer = document.getElementById('modalFooter');
+      if (customFooterHtml) {
+        footer.innerHTML = customFooterHtml;
+      } else {
+        footer.innerHTML = `<button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-emeraldDeep text-white font-semibold text-sm hover:bg-emeraldRich transition">Entendi</button>`;
+      }
+      document.getElementById('appModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('appModal').classList.add('hidden');
+    }
+
+    function toggleInputVisibility(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      const isPass = inp.type === 'password';
+      inp.type = isPass ? 'text' : 'password';
+      btn.innerHTML = `<i data-lucide="${isPass ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+      lucide.createIcons();
+    }
+
+    function toggleCreateGroupDrawer() {
+      const drawer = document.getElementById('createGroupDrawer');
+      drawer.classList.toggle('hidden');
+      if (!drawer.classList.contains('hidden')) {
+        drawer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function getShareableGroupUrl() {
+      const baseUrl = window.location.href.split('?')[0].split('#')[0];
+      if (!currentGroupData) return baseUrl;
+      const encodedMeta = encodeGroupMetadataForUrl(currentGroupData);
+      return `${baseUrl}?grupo=${encodeURIComponent(currentGroupId || '')}&g=${encodeURIComponent(encodedMeta)}`;
+    }
+
+    function copyGroupCode() {
+      if (!currentGroupId) return;
+      copyTextToClipboard(currentGroupId, `Código ${currentGroupId} copiado!`);
+    }
+
+    // Lobby: Grupos Salvos
+    function renderSavedGroupsLobby() {
+      const groups = Object.values(getAllGroupsFromStorage());
+      const box = document.getElementById('savedGroupsBox');
+      const list = document.getElementById('savedGroupsList');
+
+      if (groups.length === 0) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      groups.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      box.classList.remove('hidden');
+      list.innerHTML = groups.map(g => `
+        <div class="p-3.5 rounded-2xl bg-white border border-amber-200/80 flex items-center justify-between gap-2 hover:border-champagne transition">
+          <div class="min-w-0">
+            <div class="font-bold text-emeraldDeep text-sm truncate">${escapeHtml(g.name)}</div>
+            <div class="text-xs text-gray-500 mt-0.5">
+              Código: <span class="font-mono font-bold text-crimsonFestive">${escapeHtml(g.code)}</span> • ${(g.participants || []).length} part.
+            </div>
+          </div>
+          <button onclick="connectToGroup('${escapeHtml(g.code)}', false)" class="px-3.5 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-bold hover:bg-emeraldRich shrink-0">
+            Abrir
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // Criar Novo Grupo (com Senha do Dono do Grupo)
+    document.getElementById('createGroupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('newGroupName').value.trim();
+      const date = document.getElementById('newGroupDate').value;
+      const budget = document.getElementById('newGroupBudget').value.trim();
+      const adminPassword = document.getElementById('newGroupAdminPass').value.trim();
+
+      if (adminPassword.length < 4) {
+        showModal('Senha Muito Curta', 'Crie uma senha de administrador com pelo menos 4 caracteres.');
+        return;
+      }
+
+      const code = generateGroupCode();
+      const newGroupObj = {
+        code,
+        name,
+        date: date || '',
+        budget: budget || '',
+        adminPassword,
+        isDrawn: false,
+        createdAt: Date.now(),
+        participants: []
+      };
+
+      const groups = getAllGroupsFromStorage();
+      groups[code] = newGroupObj;
+      saveAllGroupsToStorage(groups);
+
+      if (isCloudReady && fbUser) {
+        try {
+          await setDoc(getGroupDocRef(code), newGroupObj);
+        } catch (err) {
+          console.warn('Erro ao salvar grupo na nuvem:', err);
+        }
+      }
+
+      e.target.reset();
+      document.getElementById('createGroupDrawer').classList.add('hidden');
+      connectToGroup(code, false);
+      showToast('Grupo Amigo Secreto criado!');
+    });
+
+    // Entrar em Grupo Existente pelo formulário
+    document.getElementById('joinGroupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = document.getElementById('joinGroupCode').value.trim().toUpperCase();
+      if (!code) return;
+
+      const groups = getAllGroupsFromStorage();
+      if (!groups[code] && isCloudReady && fbUser) {
+        try {
+          const snap = await getDoc(getGroupDocRef(code));
+          if (snap.exists()) {
+            groups[code] = snap.data();
+            saveAllGroupsToStorage(groups);
+          }
+        } catch (err) {}
+      }
+
+      if (!groups[code]) {
+        showModal('Grupo não encontrado', `Não encontramos nenhum grupo com o código <strong>${escapeHtml(code)}</strong>. Peça ao organizador o link de convite pelo WhatsApp.`);
+        return;
+      }
+
+      connectToGroup(code, true);
+    });
+
+    // Conectar ao Grupo Ativo
+    function connectToGroup(code, autoDetectGuestMode = false) {
+      const groups = getAllGroupsFromStorage();
+      if (!groups[code]) return;
+
+      currentGroupId = code;
+      currentGroupData = groups[code];
+      participantsList = currentGroupData.participants || [];
+
+      try {
+        const encodedMeta = encodeGroupMetadataForUrl(currentGroupData);
+        const newUrl = `${window.location.pathname}?grupo=${encodeURIComponent(code)}&g=${encodeURIComponent(encodedMeta)}`;
+        window.history.replaceState({}, '', newUrl);
+      } catch (e) {}
+
+      document.getElementById('groupLobbySection').classList.add('hidden');
+      document.getElementById('groupDashboardSection').classList.remove('hidden');
+      document.getElementById('activeGroupBanner').classList.remove('hidden');
+
+      resetParticipantFormClean();
+      renderGroupHeader();
+      renderParticipantsUI();
+      updateWhatsAppTabPreviews();
+      subscribeToGroupRealtime(code);
+
+      const alreadyRegistered = hasRegistrationOnDevice(code);
+      if (autoDetectGuestMode && !alreadyRegistered) {
+        enterGuestRegistrationOnlyMode();
+      } else {
+        exitGuestRegistrationOnlyMode(currentGroupData.isDrawn ? 'reveal' : 'participants');
+      }
+    }
+
+    function enterGuestRegistrationOnlyMode() {
+      isGuestRegisterOnlyMode = true;
+      document.getElementById('mainTabsBar').classList.add('hidden');
+      document.getElementById('bannerInviteBtn').classList.add('hidden');
+      document.getElementById('guestRegisterOnlyBanner').classList.remove('hidden');
+      document.getElementById('guestRegisterFooterLinks').classList.remove('hidden');
+      switchTab('register');
+    }
+
+    function exitGuestRegistrationOnlyMode(targetTab = 'register') {
+      isGuestRegisterOnlyMode = false;
+      document.getElementById('mainTabsBar').classList.remove('hidden');
+      document.getElementById('bannerInviteBtn').classList.remove('hidden');
+      document.getElementById('guestRegisterOnlyBanner').classList.add('hidden');
+      document.getElementById('guestRegisterFooterLinks').classList.add('hidden');
+      switchTab(targetTab);
+    }
+
+    function leaveGroup() {
+      if (unsubscribeGroupListener) {
+        unsubscribeGroupListener();
+        unsubscribeGroupListener = null;
+      }
+      currentGroupId = null;
+      currentGroupData = null;
+      participantsList = [];
+      isGuestRegisterOnlyMode = false;
+      logoutReveal();
+      try {
+        window.history.replaceState({}, '', window.location.pathname);
+      } catch (e) {}
+      document.getElementById('groupDashboardSection').classList.add('hidden');
+      document.getElementById('activeGroupBanner').classList.add('hidden');
+      document.getElementById('groupLobbySection').classList.remove('hidden');
+      renderSavedGroupsLobby();
+    }
+
+    function renderGroupHeader() {
+      if (!currentGroupData) return;
+      document.getElementById('bannerGroupName').textContent = currentGroupData.name;
+      document.getElementById('bannerGroupCode').textContent = currentGroupData.code;
+
+      const dateFormatted = currentGroupData.date
+        ? new Date(currentGroupData.date + 'T12:00:00').toLocaleDateString('pt-BR')
+        : 'Data a definir';
+      document.getElementById('infoGroupDate').textContent = dateFormatted;
+      document.getElementById('infoGroupBudget').textContent = currentGroupData.budget || 'Valor livre';
+
+      const statusBadge = document.getElementById('statusBadge');
+      const btnRunDrawLabel = document.getElementById('btnRunDrawLabel');
+      const postDrawNotifyHint = document.getElementById('postDrawNotifyHint');
+      const revealNotDrawn = document.getElementById('revealNotDrawnYet');
+      const revealAuthBox = document.getElementById('revealAuthBox');
+
+      if (currentGroupData.isDrawn) {
+        statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emeraldDeep text-champagne font-semibold';
+        statusBadge.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i> <span>Sorteio Realizado!</span>`;
+        btnRunDrawLabel.textContent = 'Refazer Sorteio';
+        postDrawNotifyHint.classList.remove('hidden');
+        revealNotDrawn.classList.add('hidden');
+        if (document.getElementById('revealResultContainer').classList.contains('hidden')) {
+          revealAuthBox.classList.remove('hidden');
+        }
+      } else {
+        statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-semibold';
+        statusBadge.innerHTML = `<i data-lucide="clock" class="w-4 h-4"></i> <span>Aguardando Sorteio</span>`;
+        btnRunDrawLabel.textContent = 'Realizar Sorteio Agora';
+        postDrawNotifyHint.classList.add('hidden');
+        revealNotDrawn.classList.remove('hidden');
+        revealAuthBox.classList.add('hidden');
+        document.getElementById('revealResultContainer').classList.add('hidden');
+      }
+      lucide.createIcons();
+    }
+
+    // Navegação por Abas
+    function switchTab(tabName) {
+      ['register', 'participants', 'reveal', 'whatsapp'].forEach(t => {
+        document.getElementById(`tabContent-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`tabBtn-${t}`);
+        btn.className = 'tab-btn px-3.5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition bg-white text-gray-700 border border-gray-200 hover:bg-amber-50';
+      });
+
+      document.getElementById(`tabContent-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tabBtn-${tabName}`);
+      activeBtn.className = 'tab-btn px-3.5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition bg-emeraldDeep text-white shadow';
+
+      if (tabName === 'whatsapp') updateWhatsAppTabPreviews();
+      lucide.createIcons();
+    }
+
+    // GERENCIAMENTO DE PRESENTES (2 obrigatórias, máx. 3, link OPCIONAL)
+    function initDefaultGiftFields() {
+      const container = document.getElementById('giftsContainer');
+      container.innerHTML = '';
+      appendGiftRow(1, true);
+      appendGiftRow(2, true);
+      updateAddGiftButtonState();
+    }
+
+    function appendGiftRow(number, isRequired) {
+      const container = document.getElementById('giftsContainer');
+      const div = document.createElement('div');
+      div.className = 'gift-item-row p-3.5 rounded-2xl bg-white border border-amber-200/80 shadow-sm relative';
+      div.innerHTML = `
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">
+            🎁 Opção #${number} ${isRequired ? '<span class="text-crimsonFestive">*</span>' : '<span class="text-amber-700">(Extra)</span>'}
+          </span>
+          ${!isRequired ? `<button type="button" onclick="removeThirdGiftField(this)" class="text-xs text-rose-600 hover:underline flex items-center gap-1 font-semibold"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Remover</button>` : ''}
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+          <div class="md:col-span-5">
+            <input type="text" class="gift-name w-full px-3.5 py-2 rounded-xl border border-gray-300 focus:border-emeraldDeep outline-none text-sm"
+              ${isRequired ? 'required' : ''} placeholder="O que deseja ganhar? (Ex: Pix, Livro...)" />
+          </div>
+          <div class="md:col-span-4">
+            <input type="text" class="gift-url w-full px-3.5 py-2 rounded-xl border border-gray-300 focus:border-emeraldDeep outline-none text-sm"
+              placeholder="Link da loja (opcional)" />
+          </div>
+          <div class="md:col-span-3">
+            <input type="text" class="gift-notes w-full px-3.5 py-2 rounded-xl border border-gray-300 focus:border-emeraldDeep outline-none text-sm"
+              placeholder="Obs / Chave Pix (opcional)" />
+          </div>
+        </div>
+      `;
+      container.appendChild(div);
+      lucide.createIcons();
+    }
+
+    function addThirdGiftField() {
+      const container = document.getElementById('giftsContainer');
+      if (container.children.length >= MAX_GIFTS) return;
+      appendGiftRow(3, false);
+      updateAddGiftButtonState();
+    }
+
+    function removeThirdGiftField(btn) {
+      btn.closest('.gift-item-row').remove();
+      updateAddGiftButtonState();
+    }
+
+    function updateAddGiftButtonState() {
+      const container = document.getElementById('giftsContainer');
+      const btn = document.getElementById('btnAddThirdGift');
+      if (!btn) return;
+      if (container.children.length >= MAX_GIFTS) {
+        btn.disabled = true;
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+        btn.innerHTML = `<i data-lucide="check" class="w-4 h-4 text-champagne"></i> <span>3 opções adicionadas</span>`;
+      } else {
+        btn.disabled = false;
+        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+        btn.innerHTML = `<i data-lucide="plus-circle" class="w-4 h-4 text-champagne"></i> <span>+ Adicionar 3ª Opção</span>`;
+      }
+      lucide.createIcons();
+    }
+
+    function resetParticipantFormClean() {
+      const form = document.getElementById('participantForm');
+      if (form) form.reset();
+
+      document.getElementById('pName').value = '';
+      document.getElementById('pAge').value = '';
+      document.getElementById('pPassword').value = '';
+      document.getElementById('pPhone').value = '';
+      document.getElementById('pSpouseId').value = '';
+      document.getElementById('pParentId').value = '';
+      document.getElementById('pChildSingleId').value = '';
+
+      initDefaultGiftFields();
+      refreshDraftUniqueId();
+    }
+
+    function normalizeOptionalUrl(rawUrl) {
+      const clean = (rawUrl || '').trim();
+      if (!clean) return '';
+      if (!/^https?:\/\//i.test(clean)) {
+        return 'https://' + clean;
+      }
+      return clean;
+    }
+
+    function buildSelfCredentialsWhatsAppMessage(participant) {
+      const appUrl = getShareableGroupUrl();
+      return `🎄✨ *MEUS DADOS - AMIGO SECRETO* ✨🎁
+
+Grupo: *${currentGroupData.name}*
+🔑 Código do Grupo: *${currentGroupData.code}*
+
+👤 *Participante:* ${participant.name}
+🆔 *Meu ID Único:* *${participant.uniqueCode}*
+🔒 *Minha Senha Cadastrada:* *${participant.password}*
+
+👉 *Link direto para consultar o resultado quando o sorteio acontecer:*
+${appUrl}
+
+Guarde esta mensagem para consultar quem você tirou! 🎅🥂`;
+    }
+
+    // Submissão do Cadastro de Participante
+    document.getElementById('participantForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentGroupId || !currentGroupData) return;
+
+      const name = document.getElementById('pName').value.trim();
+      const age = parseInt(document.getElementById('pAge').value, 10);
+      const password = document.getElementById('pPassword').value.trim();
+      const phone = document.getElementById('pPhone').value.trim();
+      const spouseId = document.getElementById('pSpouseId').value || null;
+      const parentId = document.getElementById('pParentId').value || null;
+      const childSingleId = document.getElementById('pChildSingleId').value || null;
+
+      if (password.length < 4) {
+        showModal('Senha Muito Curta', 'Escolha uma senha pessoal com pelo menos <strong>4 caracteres</strong>.');
+        return;
+      }
+
+      const giftRows = document.querySelectorAll('.gift-item-row');
+      const gifts = [];
+      giftRows.forEach(row => {
+        const gName = row.querySelector('.gift-name').value.trim();
+        const gUrl = normalizeOptionalUrl(row.querySelector('.gift-url').value);
+        const gNotes = row.querySelector('.gift-notes').value.trim();
+        if (gName && gifts.length < MAX_GIFTS) {
+          gifts.push({ name: gName, url: gUrl, notes: gNotes });
+        }
+      });
+
+      if (gifts.length < MIN_GIFTS) {
+        showModal('Lista de Desejos Incompleta', 'Preencha pelo menos <strong>2 opções de presentes</strong> (o link é opcional).');
+        return;
+      }
+
+      const newParticipantId = crypto.randomUUID ? crypto.randomUUID() : 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      const assignedUniqueCode = currentDraftUniqueId || generateUniqueParticipantId();
+
+      const newParticipant = {
+        id: newParticipantId,
+        uniqueCode: assignedUniqueCode,
+        name,
+        age,
+        password,
+        phone,
+        spouseId,
+        blockSpouseDraw: true,
+        parentId,
+        childrenIds: childSingleId ? [childSingleId] : [],
+        gifts,
+        assignedToId: null,
+        createdAt: Date.now()
+      };
+
+      participantsList.push(newParticipant);
+
+      if (spouseId) {
+        const sp = participantsList.find(p => p.id === spouseId);
+        if (sp) {
+          sp.spouseId = newParticipantId;
+          sp.blockSpouseDraw = true;
+        }
+      }
+      if (parentId) {
+        const par = participantsList.find(p => p.id === parentId);
+        if (par) {
+          par.childrenIds = Array.from(new Set([...(par.childrenIds || []), newParticipantId]));
+        }
+      }
+      if (childSingleId) {
+        const ch = participantsList.find(p => p.id === childSingleId);
+        if (ch) {
+          ch.parentId = newParticipantId;
+        }
+      }
+
+      if (currentGroupData.isDrawn) {
+        currentGroupData.isDrawn = false;
+        participantsList.forEach(p => { p.assignedToId = null; });
+      }
+
+      await persistCurrentGroup();
+      markGroupAsRegisteredOnDevice(currentGroupId, newParticipantId);
+
+      resetParticipantFormClean();
+      renderGroupHeader();
+      renderParticipantsUI();
+      updateWhatsAppTabPreviews();
+
+      const waPhone = sanitizeBrazilianPhoneForWhatsApp(phone);
+      const selfCredMsg = buildSelfCredentialsWhatsAppMessage(newParticipant);
+      window._lastSelfCredMsg = selfCredMsg;
+      window._lastSelfWaPhone = waPhone;
+
+      const phoneSectionHtml = waPhone ? `
+        <div class="p-3 rounded-2xl bg-[#25D366]/15 border border-[#25D366]/40 text-left space-y-2">
+          <div class="text-xs font-bold text-emeraldDeep flex items-center gap-1.5">
+            <i data-lucide="smartphone" class="w-4 h-4 text-emerald-700"></i>
+            <span>Celular cadastrado: ${escapeHtml(phone)}</span>
+          </div>
+          <p class="text-[11px] text-gray-700">Envie agora seus dados (ID Único, senha e link) para o seu próprio WhatsApp:</p>
+          <button type="button" onclick="openWhatsAppToNumber(window._lastSelfWaPhone, window._lastSelfCredMsg)"
+            class="w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-emeraldDeep font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            Receber meus dados no WhatsApp
+          </button>
+        </div>
+      ` : '';
+
+      const confirmHtml = `
+        <div class="space-y-3 text-center">
+          <div class="p-4 rounded-2xl bg-emeraldDeep text-white border border-champagne">
+            <div class="text-xs uppercase tracking-widest text-champagneLight">Seu ID Único Individual</div>
+            <div class="font-mono text-3xl font-extrabold text-champagne mt-1 tracking-wider">${escapeHtml(assignedUniqueCode)}</div>
+            <div class="text-xs text-emerald-100 mt-1">Participante: <strong>${escapeHtml(name)}</strong> • Senha: <strong>${escapeHtml(password)}</strong></div>
+          </div>
+          ${phoneSectionHtml}
+          <p class="text-xs text-gray-600">
+            Guarde seu <strong>ID Único (${escapeHtml(assignedUniqueCode)})</strong> e sua <strong>senha</strong> para consultar seu amigo secreto ou editar seus presentes depois.
+          </p>
+        </div>
+      `;
+      const confirmFooter = `
+        <button onclick="copyTextToClipboard(window._lastSelfCredMsg, 'Dados copiados!')"
+          class="px-4 py-2.5 rounded-xl border border-emeraldDeep text-emeraldDeep hover:bg-emeraldDeep/5 font-bold text-xs flex items-center gap-1.5">
+          <i data-lucide="copy" class="w-4 h-4"></i> Copiar Dados
+        </button>
+        <button onclick="closeModal(); exitGuestRegistrationOnlyMode('reveal');" class="px-5 py-2.5 rounded-xl bg-emeraldDeep text-white font-bold text-xs">
+          Continuar
+        </button>
+      `;
+
+      showModal('✅ Cadastro Realizado!', confirmHtml, confirmFooter);
+    });
+
+    // Renderizar Participantes & Dropdowns
+    function renderParticipantsUI() {
+      document.getElementById('participantCountBadge').textContent = participantsList.length;
+
+      const spouseSel = document.getElementById('pSpouseId');
+      const parentSel = document.getElementById('pParentId');
+      const childSingleSel = document.getElementById('pChildSingleId');
+      const revealSel = document.getElementById('revealSelectUser');
+
+      const optionsHtml = participantsList.map(p =>
+        `<option value="${p.id}">${escapeHtml(p.uniqueCode)} • ${escapeHtml(p.name)} (${p.age} anos)</option>`
+      ).join('');
+
+      spouseSel.innerHTML = `<option value="">Nenhum / Não se aplica</option>` + optionsHtml;
+      parentSel.innerHTML = `<option value="">Sou filho(a) de...</option>` + optionsHtml;
+      childSingleSel.innerHTML = `<option value="">Sou mãe/pai de...</option>` + optionsHtml;
+      revealSel.innerHTML = `<option value="">Selecione seu nome ou ID único...</option>` + optionsHtml;
+
+      const grid = document.getElementById('participantsListGrid');
+      if (participantsList.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-10 bg-white rounded-2xl border border-dashed border-gray-300 text-gray-500 text-sm">
+            Nenhum participante cadastrado ainda. Vá até a aba <strong>1. Cadastrar</strong> para adicionar o primeiro!
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = participantsList.map(p => {
+        const spouse = participantsList.find(x => x.id === p.spouseId);
+        const parent = participantsList.find(x => x.id === p.parentId);
+        const kids = participantsList.filter(x => (p.childrenIds || []).includes(x.id) || x.parentId === p.id);
+        const hasPhone = Boolean(p.phone && sanitizeBrazilianPhoneForWhatsApp(p.phone));
+
+        return `
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200/80 shadow-sm flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-emeraldDeep text-champagne">${escapeHtml(p.uniqueCode)}</span>
+                    <h5 class="font-bold text-gray-900 text-base leading-tight">${escapeHtml(p.name)}</h5>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 font-medium">${p.age} anos</span>
+                    ${p.age < 10 ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold">👶 Menor de 10 anos</span>` : ''}
+                    ${hasPhone ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-[#25D366]/15 text-emeraldDeep font-semibold">📱 ${escapeHtml(p.phone)}</span>` : ''}
+                    <span class="text-xs text-emeraldDeep font-semibold">🎁 ${p.gifts?.length || 0} presentes</span>
+                  </div>
+                </div>
+                <button onclick="deleteParticipant('${p.id}')" class="text-gray-400 hover:text-rose-600 p-1 transition" title="Remover participante">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              ${(spouse || parent || kids.length > 0) ? `
+                <div class="mt-3 flex flex-wrap gap-1.5 text-xs">
+                  ${spouse ? `<span class="px-2.5 py-1 rounded-lg bg-rose-50 text-crimsonFestive border border-rose-200 font-medium">💍 Cônjuge: ${escapeHtml(spouse.name)}</span>` : ''}
+                  ${parent ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emeraldDeep border border-emerald-200 font-medium">👩‍👧 Mãe/Pai: ${escapeHtml(parent.name)}</span>` : ''}
+                  ${kids.length > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 font-medium">🧸 Filho(s): ${kids.map(k => escapeHtml(k.name)).join(', ')}</span>` : ''}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="pt-2 border-t border-gray-100 flex items-center justify-between gap-2">
+              <button onclick="openEditRelationsModal('${p.id}')" class="text-xs font-semibold text-emeraldDeep hover:text-crimsonFestive flex items-center gap-1 transition">
+                <i data-lucide="link" class="w-3.5 h-3.5"></i> Vínculos
+              </button>
+              <button onclick="openWhatsAppParticipantNotifyModal('${p.id}')" class="px-3 py-1.5 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/35 text-emeraldDeep font-bold text-xs flex items-center gap-1.5 transition">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-700"></i>
+                <span>${currentGroupData?.isDrawn ? (hasPhone ? 'Enviar Resultado/Aviso' : 'Notificar WhatsApp') : 'Enviar ID/Senha'}</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function openEditRelationsModal(participantId) {
+      const p = participantsList.find(x => x.id === participantId);
+      if (!p) return;
+
+      const others = participantsList.filter(x => x.id !== participantId);
+      const spouseOpts = `<option value="">Nenhum</option>` + others.map(o => `<option value="${o.id}" ${p.spouseId === o.id ? 'selected' : ''}>${escapeHtml(o.uniqueCode)} • ${escapeHtml(o.name)}</option>`).join('');
+      const parentOpts = `<option value="">Nenhum</option>` + others.map(o => `<option value="${o.id}" ${p.parentId === o.id ? 'selected' : ''}>${escapeHtml(o.uniqueCode)} • ${escapeHtml(o.name)}</option>`).join('');
+
+      const html = `
+        <div class="space-y-4">
+          <p class="text-xs text-gray-600">Atualize os vínculos familiares de <strong>${escapeHtml(p.name)}</strong> (${escapeHtml(p.uniqueCode)}):</p>
+          <div>
+            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">💍 Cônjuge / Casado(a) com:</label>
+            <select id="editSpouseSel" class="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white text-sm">${spouseOpts}</select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">👩‍👧 Mãe / Pai Responsável:</label>
+            <select id="editParentSel" class="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white text-sm">${parentOpts}</select>
+          </div>
+        </div>
+      `;
+
+      const footer = `
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-gray-300 text-gray-700 text-sm font-semibold">Cancelar</button>
+        <button onclick="saveEditedRelations('${p.id}')" class="px-5 py-2 rounded-xl bg-emeraldDeep text-white text-sm font-bold">Salvar</button>
+      `;
+
+      showModal('Vínculos Familiares', html, footer);
+    }
+
+    async function saveEditedRelations(participantId) {
+      const p = participantsList.find(x => x.id === participantId);
+      if (!p) return;
+
+      const newSpouseId = document.getElementById('editSpouseSel').value || null;
+      const newParentId = document.getElementById('editParentSel').value || null;
+
+      p.spouseId = newSpouseId;
+      p.blockSpouseDraw = true;
+      p.parentId = newParentId;
+
+      if (newSpouseId) {
+        const sp = participantsList.find(x => x.id === newSpouseId);
+        if (sp) {
+          sp.spouseId = participantId;
+          sp.blockSpouseDraw = true;
+        }
+      }
+      if (newParentId) {
+        const par = participantsList.find(x => x.id === newParentId);
+        if (par) {
+          par.childrenIds = Array.from(new Set([...(par.childrenIds || []), participantId]));
+        }
+      }
+
+      await persistCurrentGroup();
+      renderParticipantsUI();
+      closeModal();
+      showToast('Vínculos atualizados!');
+    }
+
+    async function deleteParticipant(id) {
+      participantsList = participantsList.filter(p => p.id !== id);
+      participantsList.forEach(p => {
+        if (p.spouseId === id) p.spouseId = null;
+        if (p.parentId === id) p.parentId = null;
+        if (Array.isArray(p.childrenIds)) {
+          p.childrenIds = p.childrenIds.filter(cid => cid !== id);
+        }
+      });
+      if (currentGroupData.isDrawn) {
+        currentGroupData.isDrawn = false;
+        participantsList.forEach(p => { p.assignedToId = null; });
+      }
+      await persistCurrentGroup();
+      renderGroupHeader();
+      renderParticipantsUI();
+      refreshDraftUniqueId();
+      updateWhatsAppTabPreviews();
+      showToast('Participante removido.');
+    }
+
+    // VALIDAÇÃO DO DONO DO GRUPO (Para Sorteio ou Exclusão do Grupo)
+    function promptAdminAction(actionType) {
+      if (!currentGroupData) return;
+
+      if (actionType === 'draw' && participantsList.length < 3) {
+        showModal('Participantes Insuficientes', 'Cadastre pelo menos <strong>3 participantes</strong> para realizar o sorteio.');
+        return;
+      }
+
+      const isDelete = actionType === 'deleteGroup';
+      const title = isDelete ? '🗑️ Excluir Grupo (Apenas Dono)' : '🎲 Confirmar Sorteio';
+      const desc = isDelete
+        ? `Tem certeza que deseja excluir permanentemente o grupo <strong>${escapeHtml(currentGroupData.name)}</strong>? Digite a <strong>Senha do Dono do Grupo</strong> para confirmar.`
+        : `Digite a <strong>Senha do Dono do Grupo</strong> para ${currentGroupData.isDrawn ? 'refazer' : 'realizar'} o sorteio agora:`;
+
+      const html = `
+        <div class="space-y-3">
+          <p class="text-xs text-gray-600">${desc}</p>
+          <div>
+            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Senha do Administrador (Dono):</label>
+            <input type="password" id="adminVerifyInput" placeholder="Digite a senha do dono..."
+              class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-crimsonFestive outline-none bg-white text-center tracking-wider" />
+          </div>
+        </div>
+      `;
+
+      const footer = `
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-gray-300 text-gray-700 text-sm font-semibold">Cancelar</button>
+        <button onclick="verifyAndExecuteAdminAction('${actionType}')" class="px-5 py-2 rounded-xl ${isDelete ? 'bg-crimsonFestive' : 'bg-emeraldDeep'} text-white text-sm font-bold">
+          ${isDelete ? 'Excluir Grupo' : 'Confirmar e Sortear'}
+        </button>
+      `;
+
+      showModal(title, html, footer);
+      setTimeout(() => {
+        const inp = document.getElementById('adminVerifyInput');
+        if (inp) inp.focus();
+      }, 80);
+    }
+
+    async function verifyAndExecuteAdminAction(actionType) {
+      const enteredPass = (document.getElementById('adminVerifyInput')?.value || '').trim();
+      if (enteredPass !== currentGroupData.adminPassword) {
+        showToast('Senha do dono incorreta! Ação bloqueada.');
+        return;
+      }
+
+      closeModal();
+
+      if (actionType === 'deleteGroup') {
+        const groups = getAllGroupsFromStorage();
+        const deletedName = currentGroupData.name;
+        const targetCode = currentGroupId;
+        delete groups[targetCode];
+        saveAllGroupsToStorage(groups);
+
+        if (isCloudReady && fbUser) {
+          try {
+            await deleteDoc(getGroupDocRef(targetCode));
+          } catch (err) {}
+        }
+
+        leaveGroup();
+        showToast(`Grupo "${deletedName}" excluído pelo dono.`);
+      } else if (actionType === 'draw') {
+        await runSecretSantaDraw();
+      }
+    }
+
+    // ALGORITMO DE SORTEIO INTELIGENTE
+    async function runSecretSantaDraw() {
+      if (participantsList.length < 3) {
+        showModal('Participantes Insuficientes', 'É necessário ter pelo menos <strong>3 participantes</strong> cadastrados.');
+        return;
+      }
+
+      const n = participantsList.length;
+      const allowedTargets = new Map();
+
+      for (const giver of participantsList) {
+        const validReceivers = participantsList.filter(receiver => {
+          if (giver.id === receiver.id) return false;
+          if (giver.blockSpouseDraw !== false && (giver.spouseId === receiver.id || receiver.spouseId === giver.id)) {
+            return false;
+          }
+          const isParentChild = (giver.parentId === receiver.id) ||
+                                (receiver.parentId === giver.id) ||
+                                (giver.childrenIds || []).includes(receiver.id) ||
+                                (receiver.childrenIds || []).includes(giver.id);
+          if (isParentChild && (giver.age < 10 || receiver.age < 10)) {
+            return false;
+          }
+          return true;
+        });
+
+        if (validReceivers.length === 0) {
+          showModal('Sorteio Impossível', `O participante <strong>${escapeHtml(giver.name)}</strong> não possui opções válidas devido às restrições familiares. Adicione mais participantes.`);
+          return;
+        }
+        allowedTargets.set(giver.id, validReceivers.map(r => r.id));
+      }
+
+      const orderedGivers = [...participantsList].sort(
+        (a, b) => allowedTargets.get(a.id).length - allowedTargets.get(b.id).length
+      );
+
+      const usedReceivers = new Set();
+      const assignment = new Map();
+
+      function backtrack(idx) {
+        if (idx === n) return true;
+        const giver = orderedGivers[idx];
+        const candidates = [...allowedTargets.get(giver.id)].sort(() => Math.random() - 0.5);
+
+        for (const candidateId of candidates) {
+          if (!usedReceivers.has(candidateId)) {
+            usedReceivers.add(candidateId);
+            assignment.set(giver.id, candidateId);
+            if (backtrack(idx + 1)) return true;
+            usedReceivers.delete(candidateId);
+            assignment.delete(giver.id);
+          }
+        }
+        return false;
+      }
+
+      if (!backtrack(0)) {
+        showModal(
+          'Combinação Muito Restrita',
+          'Não foi possível fechar um sorteio válido sem violar as restrições de casais/família. Adicione mais participantes.'
+        );
+        return;
+      }
+
+      participantsList.forEach(p => {
+        p.assignedToId = assignment.get(p.id);
+      });
+      currentGroupData.isDrawn = true;
+      currentGroupData.drawnAt = Date.now();
+
+      await persistCurrentGroup();
+      logoutReveal();
+      renderGroupHeader();
+      renderParticipantsUI();
+      updateWhatsAppTabPreviews();
+
+      showToast('🎉 Sorteio realizado com sucesso!');
+      showModal(
+        '🎉 Sorteio Realizado com Sucesso!',
+        `Os pares secretos do <strong>${escapeHtml(currentGroupData.name)}</strong> foram definidos!<br><br>
+        Agora você pode avisar todos pelo WhatsApp ou enviar individualmente para quem cadastrou celular.`,
+        `
+          <button onclick="closeModal(); openWhatsAppPostDrawGeneralModal();" class="px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-emeraldDeep font-bold text-xs sm:text-sm flex items-center gap-1.5">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> Avisar no WhatsApp
+          </button>
+          <button onclick="closeModal(); switchTab('reveal');" class="px-5 py-2.5 rounded-xl bg-emeraldDeep text-white font-semibold text-xs sm:text-sm">
+            Ver Meu Resultado
+          </button>
+        `
+      );
+    }
+
+    // CONSULTA INDIVIDUAL + EDIÇÃO DO PRÓPRIO CADASTRO + REGRA PARENTAL (< 10 ANOS)
+    document.getElementById('revealLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const userId = document.getElementById('revealSelectUser').value;
+      const passInput = document.getElementById('revealPasswordInput').value.trim();
+
+      const me = participantsList.find(p => p.id === userId);
+      if (!me) return;
+
+      if (me.password !== passInput) {
+        showModal('Senha Incorreta', 'A senha informada não confere com a cadastrada para este participante.');
+        return;
+      }
+
+      renderSecretReveal(me);
+      document.getElementById('revealPasswordInput').value = '';
+    });
+
+    function logoutReveal() {
+      currentLoggedParticipantId = null;
+      document.getElementById('revealResultContainer').classList.add('hidden');
+      if (currentGroupData?.isDrawn) {
+        document.getElementById('revealAuthBox').classList.remove('hidden');
+      }
+    }
+
+    function renderSecretReveal(me) {
+      currentLoggedParticipantId = me.id;
+      document.getElementById('revealAuthBox').classList.add('hidden');
+      document.getElementById('revealResultContainer').classList.remove('hidden');
+      document.getElementById('loggedParticipantName').textContent = me.name;
+      document.getElementById('loggedParticipantIdBadge').textContent = me.uniqueCode;
+
+      const myTarget = participantsList.find(p => p.id === me.assignedToId);
+      document.getElementById('myMatchCard').innerHTML = buildMatchRevealCardHtml(
+        'Seu Amigo Secreto é:',
+        myTarget,
+        false
+      );
+
+      const under10Children = participantsList.filter(child => {
+        const isMyChild = (child.parentId === me.id) || (me.childrenIds || []).includes(child.id);
+        return isMyChild && Number(child.age) < 10;
+      });
+
+      const under10Section = document.getElementById('under10ChildrenSection');
+      const under10List = document.getElementById('under10CardsList');
+
+      if (under10Children.length > 0) {
+        under10Section.classList.remove('hidden');
+        under10List.innerHTML = under10Children.map(child => {
+          const childTarget = participantsList.find(p => p.id === child.assignedToId);
+          return buildMatchRevealCardHtml(
+            `Amigo Secreto de ${child.name} (${child.age} anos • ${child.uniqueCode}):`,
+            childTarget,
+            true
+          );
+        }).join('');
+      } else {
+        under10Section.classList.add('hidden');
+        under10List.innerHTML = '';
+      }
+
+      lucide.createIcons();
+    }
+
+    function openSelfEditProfileModal() {
+      const me = participantsList.find(p => p.id === currentLoggedParticipantId);
+      if (!me) return;
+
+      const g0 = me.gifts?.[0] || { name: '', url: '', notes: '' };
+      const g1 = me.gifts?.[1] || { name: '', url: '', notes: '' };
+      const g2 = me.gifts?.[2] || { name: '', url: '', notes: '' };
+
+      const html = `
+        <div class="space-y-3 text-left">
+          <p class="text-xs text-gray-600">Atualize seus dados ou opções de presentes de <strong>${escapeHtml(me.name)}</strong> (${escapeHtml(me.uniqueCode)}):</p>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-gray-600 mb-1">Celular / WhatsApp (opcional)</label>
+            <input type="tel" id="selfEditPhone" maxlength="15" oninput="applyBrazilianPhoneMask(this)" value="${escapeHtml(me.phone || '')}"
+              class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm" placeholder="(11) 99999-9999" />
+          </div>
+          <div class="space-y-2 pt-1">
+            <div class="text-[11px] font-bold uppercase text-emeraldDeep">🎁 Suas Opções de Presentes (Mín. 2, Máx. 3)</div>
+            <div class="p-2.5 rounded-xl bg-creamBg border border-amber-200 space-y-1.5">
+              <input type="text" id="selfGiftName0" value="${escapeHtml(g0.name)}" placeholder="Opção 1 *" class="w-full px-2.5 py-1.5 rounded-lg border border-gray-300 text-xs" />
+              <input type="text" id="selfGiftUrl0" value="${escapeHtml(g0.url)}" placeholder="Link (opcional)" class="w-full px-2.5 py-1.5 rounded-lg border border-gray-300 text-xs" />
+              <input type="text" id="selfGiftNotes0" value="${escapeHtml(g0.notes)}" placeholder="Obs / Chave Pix (opcional)" class="w-full px-2.5 py-1.5 rounded-lg border border-gray-300 text-xs" />
+            </div>
+            <div class="p-2.5 rounded-xl bg-creamBg border border-amber-200 space-y-1.5">
+              <input type="text" id="selfGiftName1" value="${escapeHtml(g1.name)}" placeholder="Opção 2 *" class="w-full px-2.5 py-1.5 rounded-lg border border-gray-300 text-xs" />
+              <input type="text" id="selfGiftUrl1" value="${escapeHtml(g1.url)}" placeholder="Link (opcional)" class="w-full px-2.5 py-1.5 rounded-lg border border-gray-300 text-xs" />
+              <input type="text" id="selfGiftNotes1" value="${escapeHtml(g1.notes)}" placeholder="Obs / Chave Pix (opcional)" class="w-full px-2.5 py-1.5 rounded-lg border border-gray-300 text-xs" />
+            </div>
+            <div class="p-2.5 rounded-xl bg-creamBg border border-amber-200 space-y-1.5">
+              <input type="text" id="selfGiftName2" value="${escapeHtml(g2.name)}" placeholder="Opção 3 (opcional)" class="w-full px-2.5 py-1.5 rounded-lg border border-gray-300 text-xs" />
+              <input type="text" id="selfGiftUrl2" value="${escapeHtml(g2.url)}" placeholder="Link (opcional)" class="w-full px-2.5 py-1.5 rounded-lg border border-gray-300 text-xs" />
+              <input type="text" id="selfGiftNotes2" value="${escapeHtml(g2.notes)}" placeholder="Obs / Chave Pix (opcional)" class="w-full px-2.5 py-1.5 rounded-lg border border-gray-300 text-xs" />
+            </div>
+          </div>
+        </div>
+      `;
+
+      const footer = `
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-gray-300 text-gray-700 text-xs font-semibold">Cancelar</button>
+        <button onclick="saveSelfEditProfile()" class="px-5 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-bold">Salvar Alterações</button>
+      `;
+
+      showModal('✏️ Editar Meu Cadastro', html, footer);
+    }
+
+    async function saveSelfEditProfile() {
+      const me = participantsList.find(p => p.id === currentLoggedParticipantId);
+      if (!me) return;
+
+      const updatedGifts = [];
+      for (let i = 0; i < 3; i++) {
+        const gName = (document.getElementById(`selfGiftName${i}`)?.value || '').trim();
+        const gUrl = normalizeOptionalUrl(document.getElementById(`selfGiftUrl${i}`)?.value || '');
+        const gNotes = (document.getElementById(`selfGiftNotes${i}`)?.value || '').trim();
+        if (gName) {
+          updatedGifts.push({ name: gName, url: gUrl, notes: gNotes });
+        }
+      }
+
+      if (updatedGifts.length < MIN_GIFTS) {
+        showToast('Preencha pelo menos 2 opções de presentes.');
+        return;
+      }
+
+      me.phone = (document.getElementById('selfEditPhone')?.value || '').trim();
+      me.gifts = updatedGifts;
+
+      await persistCurrentGroup();
+      renderParticipantsUI();
+      updateWhatsAppTabPreviews();
+      closeModal();
+      showToast('Seus presentes e dados foram atualizados!');
+    }
+
+    function buildMatchRevealCardHtml(headerLabel, target, isParentalView) {
+      if (!target) {
+        return `<div class="p-6 rounded-3xl bg-white gold-border text-center text-gray-500">Resultado não localizado.</div>`;
+      }
+
+      const giftsHtml = (target.gifts || []).map((g, idx) => {
+        const hasLink = Boolean(g.url && g.url.trim());
+        return `
+          <div class="p-4 rounded-2xl bg-creamBg border border-amber-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold text-champagne uppercase tracking-wider">Opção ${idx + 1}</div>
+              <div class="font-bold text-gray-900 text-base">${escapeHtml(g.name)}</div>
+              ${g.notes ? `<div class="text-xs text-gray-600 mt-0.5">📝 Obs: ${escapeHtml(g.notes)}</div>` : ''}
+            </div>
+            ${hasLink ? `
+              <a href="${escapeHtml(g.url)}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldRich text-white font-semibold text-xs transition shrink-0 shadow-sm">
+                <span>Ver Presente</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-champagne"></i>
+              </a>
+            ` : `
+              <span class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-100/80 text-amber-900 font-semibold text-xs shrink-0">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-champagne"></i>
+                Sem link (Pix / Presencial)
+              </span>
+            `}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="rounded-3xl overflow-hidden gold-border bg-white shadow-xl">
+          <div class="${isParentalView ? 'bg-gradient-to-r from-crimsonFestive to-rose-900' : 'festive-header-bg'} text-white p-6 sm:p-8 text-center relative">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-champagneLight text-xs font-bold uppercase tracking-widest mb-2">
+              ${escapeHtml(headerLabel)}
+            </span>
+            <div class="text-4xl my-2">🎁</div>
+            <h3 class="font-serif text-3xl sm:text-4xl font-extrabold text-champagne tracking-tight">
+              ${escapeHtml(target.name)}
+            </h3>
+            <p class="text-sm text-white/85 mt-1">${target.age} anos • <span class="font-mono text-champagneLight">${escapeHtml(target.uniqueCode)}</span></p>
+          </div>
+
+          <div class="p-6 sm:p-8">
+            <h4 class="font-serif text-xl font-bold text-emeraldDeep mb-3 flex items-center gap-2">
+              <i data-lucide="gift" class="w-5 h-5 text-crimsonFestive"></i>
+              <span>Sugestões de Presentes (${target.gifts?.length || 0})</span>
+            </h4>
+            <div class="space-y-3">
+              ${giftsHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // MENSAGENS FORMATADAS PARA WHATSAPP
+    function buildWhatsAppInviteMessage() {
+      if (!currentGroupData) return '';
+      const appUrl = getShareableGroupUrl();
+      const dateStr = currentGroupData.date
+        ? new Date(currentGroupData.date + 'T12:00:00').toLocaleDateString('pt-BR')
+        : 'A combinar';
+      const budgetStr = currentGroupData.budget || 'Valor livre';
+
+      return `🎄✨ *CONVITE: ${currentGroupData.name.toUpperCase()}* ✨🥂
+
+Olá! Você foi convidado(a) para o nosso *Amigo Secreto de Natal & Ano Novo*! 🎁
+
+📅 *Data:* ${dateStr}
+💰 *Faixa de Valor:* ${budgetStr}
+
+👉 *Toque no link abaixo para entrar direto no grupo e fazer seu cadastro:*
+${appUrl}
+
+📝 *É super rápido:*
+1️⃣ Preencha seu nome, idade e escolha uma *senha pessoal* (o celular é opcional para receber seus dados) 🔒
+2️⃣ Coloque *2 a 3 opções de presentes* (o link é opcional — pode pedir Pix ou dinheiro!) 🛍️
+
+Garanta seu cadastro! Ho-Ho-Ho! 🎅🌟`;
+    }
+
+    function buildPostDrawSecureWhatsAppMessage(participant = null) {
+      if (!currentGroupData) return '';
+      const appUrl = getShareableGroupUrl();
+
+      if (participant) {
+        const hasYoungChild = participantsList.some(c =>
+          ((c.parentId === participant.id) || (participant.childrenIds || []).includes(c.id)) && Number(c.age) < 10
+        );
+        const parentalNote = hasYoungChild
+          ? `\n👩‍👧‍👦 *Acesso Mamãe/Papai:* Ao entrar com sua senha, você também verá quem seu(sua) filho(a) menor de 10 anos tirou!`
+          : '';
+
+        return `🎅🎁 *SORTEIO DO AMIGO SECRETO REALIZADO!* ✨🎄
+
+Olá, *${participant.name}*! 🥂
+Os pares secretos do grupo *${currentGroupData.name}* já foram sorteados!
+
+🆔 *Seus dados de acesso:*
+• *Seu ID Único:* *${participant.uniqueCode}*
+• *Sua Senha Cadastrada:* *${participant.password}* 🔒
+
+👉 *Clique no link para ver quem você tirou e as sugestões de presentes:*
+${appUrl}
+
+Guarde segredo! 🤫✨${parentalNote}`;
+      }
+
+      return `🎅🎁 *ATENÇÃO: O SORTEIO FOI REALIZADO!* ✨🎄
+
+O Amigo Secreto *${currentGroupData.name}* já tem seus pares secretos definidos! 🥂
+
+👉 *Clique no link para descobrir quem você tirou:*
+${appUrl}
+
+Basta selecionar seu nome ou *ID Único* e digitar a *senha pessoal* que você criou! 🛍️🤫`;
+    }
+
+    function buildPostDrawDirectResultWhatsAppMessage(participant) {
+      if (!currentGroupData || !participant) return '';
+      const appUrl = getShareableGroupUrl();
+      const target = participantsList.find(p => p.id === participant.assignedToId);
+      if (!target) return buildPostDrawSecureWhatsAppMessage(participant);
+
+      const formatGiftsList = (person) => {
+        return (person.gifts || []).map((g, i) => {
+          const obsPart = g.notes ? ` (${g.notes})` : '';
+          const linkPart = g.url ? `\n     🔗 ${g.url}` : '';
+          return `  ${i + 1}. *${g.name}*${obsPart}${linkPart}`;
+        }).join('\n');
+      };
+
+      const under10Children = participantsList.filter(child => {
+        const isMyChild = (child.parentId === participant.id) || (participant.childrenIds || []).includes(child.id);
+        return isMyChild && Number(child.age) < 10;
+      });
+
+      let parentalBlock = '';
+      if (under10Children.length > 0) {
+        parentalBlock = under10Children.map(child => {
+          const childTarget = participantsList.find(p => p.id === child.assignedToId);
+          if (!childTarget) return '';
+          return `\n\n👩‍👧‍👦 *ACESSO MAMÃE/PAPAI (${child.name} - ${child.age} anos):*\n🎁 *${child.name}* tirou: *${childTarget.name}*\n🛍️ *Sugestões de presentes:*\n${formatGiftsList(childTarget)}`;
+        }).join('');
+      }
+
+      return `🎅🎁 *RESULTADO DO AMIGO SECRETO* ✨🎄
+
+Olá, *${participant.name}*! 🥂
+Aqui está o resultado oficial do grupo *${currentGroupData.name}*:
+
+🆔 *Seu ID:* *${participant.uniqueCode}* | 🔒 *Senha:* *${participant.password}*
+
+🤫 *VOCÊ TIROU:*
+👉 *${target.name}* (${target.age} anos)
+
+🛍️ *Sugestões de presentes desejados:*
+${formatGiftsList(target)}${parentalBlock}
+
+📱 Se preferir ver no aplicativo: ${appUrl}
+Guarde segredo até a revelação! 🎄✨`;
+    }
+
+    function openWhatsAppDirect(messageText) {
+      const encoded = encodeURIComponent(messageText);
+      window.open(`https://wa.me/?text=${encoded}`, '_blank', 'noopener,noreferrer');
+      showToast('Abrindo WhatsApp...');
+    }
+
+    function openWhatsAppToNumber(sanitizedPhone, messageText) {
+      const encoded = encodeURIComponent(messageText);
+      if (sanitizedPhone) {
+        window.open(`https://wa.me/${sanitizedPhone}?text=${encoded}`, '_blank', 'noopener,noreferrer');
+        showToast('Abrindo conversa direta no WhatsApp...');
+      } else {
+        openWhatsAppDirect(messageText);
+      }
+    }
+
+    function openWhatsAppInviteModal() {
+      if (!currentGroupData) return;
+      const msg = buildWhatsAppInviteMessage();
+      window._currentWaMessage = msg;
+
+      const html = `
+        <div class="space-y-3">
+          <p class="text-xs text-gray-600">
+            Envie este convite no WhatsApp. Quem tocar no link entrará direto no grupo e verá apenas a tela de cadastro:
+          </p>
+          <textarea rows="9" readonly
+            class="w-full p-3.5 rounded-2xl bg-creamBg border border-amber-300 text-xs text-gray-800 font-sans leading-relaxed outline-none resize-none">${escapeHtml(msg)}</textarea>
+        </div>
+      `;
+
+      const footer = `
+        <button onclick="copyTextToClipboard(window._currentWaMessage, 'Convite copiado!')"
+          class="px-4 py-2.5 rounded-xl border border-emeraldDeep text-emeraldDeep hover:bg-emeraldDeep/5 font-bold text-xs flex items-center gap-1.5 transition">
+          <i data-lucide="copy" class="w-4 h-4"></i> Copiar Texto
+        </button>
+        <button onclick="openWhatsAppDirect(window._currentWaMessage)"
+          class="px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-emeraldDeep font-bold text-xs flex items-center gap-1.5 shadow transition">
+          <i data-lucide="send" class="w-4 h-4"></i> Abrir no WhatsApp
+        </button>
+      `;
+
+      showModal('📲 Convidar pelo WhatsApp', html, footer);
+    }
+
+    function switchNotifyModeInModal(mode, participantId) {
+      const p = participantsList.find(x => x.id === participantId);
+      if (!p) return;
+      const textarea = document.getElementById('modalNotifyTextarea');
+      const btnSecure = document.getElementById('btnNotifyModeSecure');
+      const btnDirect = document.getElementById('btnNotifyModeDirect');
+
+      if (mode === 'direct' && currentGroupData?.isDrawn) {
+        window._currentWaMessage = buildPostDrawDirectResultWhatsAppMessage(p);
+        btnDirect.className = 'flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-crimsonFestive text-white shadow-sm transition';
+        btnSecure.className = 'flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-white text-gray-700 border border-gray-200 transition';
+      } else {
+        window._currentWaMessage = currentGroupData?.isDrawn
+          ? buildPostDrawSecureWhatsAppMessage(p)
+          : buildSelfCredentialsWhatsAppMessage(p);
+        btnSecure.className = 'flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-emeraldDeep text-white shadow-sm transition';
+        if (btnDirect) {
+          btnDirect.className = 'flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-white text-gray-700 border border-gray-200 transition';
+        }
+      }
+      if (textarea) textarea.value = window._currentWaMessage;
+    }
+
+    function openWhatsAppParticipantNotifyModal(participantId) {
+      const p = participantsList.find(x => x.id === participantId);
+      if (!p) return;
+
+      const waPhone = sanitizeBrazilianPhoneForWhatsApp(p.phone);
+      window._currentWaTargetPhone = waPhone;
+      const isDrawn = Boolean(currentGroupData?.isDrawn);
+
+      const initialMsg = isDrawn
+        ? buildPostDrawSecureWhatsAppMessage(p)
+        : buildSelfCredentialsWhatsAppMessage(p);
+      window._currentWaMessage = initialMsg;
+
+      const phoneBadgeHtml = waPhone
+        ? `<div class="p-2.5 rounded-xl bg-[#25D366]/15 border border-[#25D366]/40 text-xs text-emeraldDeep flex items-center gap-2">
+             <i data-lucide="smartphone" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+             <span>Envio direto para o celular cadastrado: <strong>${escapeHtml(p.phone)}</strong></span>
+           </div>`
+        : `<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+             ℹ️ Participante sem celular cadastrado. Ao clicar em <strong>Abrir no WhatsApp</strong>, escolha o contato na sua lista.
+           </div>`;
+
+      const modeSwitcherHtml = isDrawn ? `
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500">Escolha o tipo de mensagem pós-sorteio:</div>
+          <div class="flex gap-2">
+            <button type="button" id="btnNotifyModeSecure" onclick="switchNotifyModeInModal('secure', '${p.id}')"
+              class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-emeraldDeep text-white shadow-sm transition">
+              🔒 Aviso Seguro (ID + Senha + Link)
+            </button>
+            <button type="button" id="btnNotifyModeDirect" onclick="switchNotifyModeInModal('direct', '${p.id}')"
+              class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-white text-gray-700 border border-gray-200 transition">
+              🎁 Resultado Direto no WhatsApp
+            </button>
+          </div>
+        </div>
+      ` : '';
+
+      const html = `
+        <div class="space-y-3">
+          ${phoneBadgeHtml}
+          ${modeSwitcherHtml}
+          <textarea id="modalNotifyTextarea" rows="10" readonly
+            class="w-full p-3.5 rounded-2xl bg-creamBg border border-amber-300 text-xs text-gray-800 font-sans leading-relaxed outline-none resize-none">${escapeHtml(initialMsg)}</textarea>
+        </div>
+      `;
+
+      const footer = `
+        <button onclick="copyTextToClipboard(window._currentWaMessage, 'Mensagem copiada!')"
+          class="px-4 py-2.5 rounded-xl border border-emeraldDeep text-emeraldDeep hover:bg-emeraldDeep/5 font-bold text-xs flex items-center gap-1.5 transition">
+          <i data-lucide="copy" class="w-4 h-4"></i> Copiar
+        </button>
+        <button onclick="openWhatsAppToNumber(window._currentWaTargetPhone, window._currentWaMessage)"
+          class="px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-emeraldDeep font-bold text-xs flex items-center gap-1.5 shadow transition">
+          <i data-lucide="send" class="w-4 h-4"></i> ${waPhone ? 'Enviar Direto no WhatsApp' : 'Abrir no WhatsApp'}
+        </button>
+      `;
+
+      showModal(`📲 Notificar ${p.name}`, html, footer);
+    }
+
+    function openWhatsAppPostDrawGeneralModal() {
+      const msg = buildPostDrawSecureWhatsAppMessage(null);
+      window._currentWaMessage = msg;
+
+      const html = `
+        <div class="space-y-3">
+          <p class="text-xs text-gray-600">
+            Envie este aviso no grupo do WhatsApp para informar que o sorteio já foi realizado:
+          </p>
+          <textarea rows="8" readonly
+            class="w-full p-3.5 rounded-2xl bg-creamBg border border-amber-300 text-xs text-gray-800 font-sans leading-relaxed outline-none resize-none">${escapeHtml(msg)}</textarea>
+        </div>
+      `;
+
+      const footer = `
+        <button onclick="copyTextToClipboard(window._currentWaMessage, 'Aviso copiado!')"
+          class="px-4 py-2.5 rounded-xl border border-emeraldDeep text-emeraldDeep hover:bg-emeraldDeep/5 font-bold text-xs flex items-center gap-1.5 transition">
+          <i data-lucide="copy" class="w-4 h-4"></i> Copiar Aviso
+        </button>
+        <button onclick="openWhatsAppDirect(window._currentWaMessage)"
+          class="px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-emeraldDeep font-bold text-xs flex items-center gap-1.5 shadow transition">
+          <i data-lucide="send" class="w-4 h-4"></i> Abrir no WhatsApp
+        </button>
+      `;
+
+      showModal('📣 Avisar Todos no WhatsApp', html, footer);
+    }
+
+    function updateWhatsAppTabPreviews() {
+      if (!currentGroupData) return;
+      const inviteBox = document.getElementById('tabWaInvitePreview');
+      const postBox = document.getElementById('tabWaPostDrawPreview');
+      const indList = document.getElementById('waIndividualList');
+
+      if (inviteBox) inviteBox.value = buildWhatsAppInviteMessage();
+      if (postBox) postBox.value = buildPostDrawSecureWhatsAppMessage(null);
+
+      if (indList) {
+        if (participantsList.length === 0) {
+          indList.innerHTML = `<div class="col-span-full text-xs text-gray-500">Cadastre os participantes para liberar os botões de envio individual.</div>`;
+        } else {
+          indList.innerHTML = participantsList.map(p => {
+            const hasPhone = Boolean(p.phone && sanitizeBrazilianPhoneForWhatsApp(p.phone));
+            return `
+              <div class="p-3.5 rounded-xl bg-creamBg border border-amber-200/80 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-bold text-sm text-gray-900 truncate">${escapeHtml(p.name)}</div>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                    <span class="font-mono text-xs text-crimsonFestive font-bold">${escapeHtml(p.uniqueCode)}</span>
+                    ${hasPhone ? `<span class="text-[11px] text-emerald-800 font-medium">• ${escapeHtml(p.phone)}</span>` : `<span class="text-[11px] text-gray-400">• sem celular</span>`}
+                  </div>
+                </div>
+                <button onclick="openWhatsAppParticipantNotifyModal('${p.id}')" class="px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-emeraldDeep font-bold text-xs flex items-center gap-1 shrink-0 shadow-sm">
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> ${hasPhone ? 'Direto' : 'Enviar'}
+                </button>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+      lucide.createIcons();
+    }
+
+    // Expõe funções necessárias aos handlers inline (onclick / oninput) do HTML
+    Object.assign(window, {
+      applyBrazilianPhoneMask,
+      copyGroupCode,
+      openWhatsAppInviteModal,
+      toggleCreateGroupDrawer,
+      connectToGroup,
+      switchTab,
+      exitGuestRegistrationOnlyMode,
+      toggleInputVisibility,
+      addThirdGiftField,
+      removeThirdGiftField,
+      resetParticipantFormClean,
+      leaveGroup,
+      promptAdminAction,
+      verifyAndExecuteAdminAction,
+      deleteParticipant,
+      openEditRelationsModal,
+      saveEditedRelations,
+      openWhatsAppParticipantNotifyModal,
+      switchNotifyModeInModal,
+      openWhatsAppPostDrawGeneralModal,
+      openWhatsAppDirect,
+      openWhatsAppToNumber,
+      copyTextToClipboard,
+      logoutReveal,
+      openSelfEditProfileModal,
+      saveSelfEditProfile,
+      closeModal
+    });
+  </script>
+</body>
+</html>
